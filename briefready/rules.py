@@ -35,7 +35,7 @@ PATTERNS = [
     ),
     (
         "constraint",
-        r"(?:[\u20b9$\u20ac\u00a3]|(?<![a-z])(?:rs\.?|inr|usd))\s?\d[\d,]*(?:\.\d+)?\s?(?:k|lakh|lakhs|crore|m)?\b",
+        r"(?:[\u20b9$\u20ac\u00a3]|(?<![a-z])(?:rs\.?|inr|usd))\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|lakh|lakhs|crore|m)\b)?",
         "An amount alone does not say if it is the total budget or what it covers",
         "Is this the total budget, and what must it cover?",
         2,
