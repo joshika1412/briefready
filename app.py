@@ -1,6 +1,7 @@
 import html
 import streamlit as st
 from briefready.pipeline import review
+import time
 
 MAX_CHARS = 5000
 COLORS = {"Confirmed": "#bfe8c3", "Unclear": "#ffe9a8", "Missing": "#f4c2c2"}
@@ -43,7 +44,12 @@ if st.button("Review request"):
             st.info(f"The request was too long, so only the first {MAX_CHARS} characters were used.")
         try:
             with st.spinner("Reviewing your request..."):
+                review_start = time.perf_counter()
                 result = review(text)
+                print(
+                    f"[TIMING] Full review: "
+                    f"{time.perf_counter() - review_start:.2f}s"
+                )
         except Exception:
             st.error("Something went wrong while reviewing. Please try again.")
         else:

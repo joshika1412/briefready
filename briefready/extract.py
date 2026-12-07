@@ -41,7 +41,7 @@ def get_api_key():
 
 def _call_once(client, model, user_message):
     from google.genai import types
-
+    start_time = time.perf_counter()
     response = client.models.generate_content(
         model=model,
         contents=user_message,
@@ -49,7 +49,14 @@ def _call_once(client, model, user_message):
             system_instruction=SYSTEM_PROMPT,
             temperature=0,
             response_mime_type="application/json",
+            thinking_config=types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel.MINIMAL,
+            ),
         ),
+    )
+    print(
+    f"[TIMING] Gemini API ({model}): "
+    f"{time.perf_counter() - start_time:.2f}s"
     )
     return json.loads(response.text)
 
@@ -109,11 +116,15 @@ def extract_points(text, project_type):
     """
     decisions = decisions_for(project_type)
     valid_ids = {d["id"] for d in decisions}
-
+    extract_start = time.perf_counter()
     data = call_model(_user_message(text, decisions))
     good, errors = verify.verify_points(text, data, valid_ids)
     if errors:
         data = call_model(_user_message(text, decisions, errors))
         good, errors = verify.verify_points(text, data, valid_ids)
     # Anything that still fails is dropped. Invented quotes never reach the screen.
+    print(
+    f"[TIMING] Total extraction: "
+    f"{time.perf_counter() - extract_start:.2f}s"
+    )
     return good
