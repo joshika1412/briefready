@@ -1,4 +1,3 @@
-cat > briefready/rules.py << 'EOF'
 import json
 import re
 from pathlib import Path
@@ -127,4 +126,3 @@ def scan(text):
             "priority": hit["priority"],
         })
     return items
-EOF
