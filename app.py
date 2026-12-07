@@ -67,6 +67,7 @@ if result:
 
     if result["mode"] == "rules-only":
         st.warning("AI unavailable, showing rules-only results.")
+        st.caption(result.get("aiError", ""))
 
     left, right = st.columns(2)
 

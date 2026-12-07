@@ -1,6 +1,6 @@
 import re
 
-from . import brief, missing, rules
+from . import brief, extract, missing, rules
 
 MAX_CHARS = 5000
 
@@ -35,6 +35,12 @@ def detect_project_type(text):
     return best
 
 
+def _overlaps(item, others):
+    return any(
+        item["start"] < o["end"] and item["end"] > o["start"] for o in others
+    )
+
+
 def review(text):
     # Empty text is an error. app.py catches it and shows a message.
     if not text or not text.strip():
@@ -46,14 +52,43 @@ def review(text):
 
     project_type = detect_project_type(text)
 
-    # Rules only for now. The AI step will add Confirmed items later.
+    # Step 1: rules (always run, no AI needed).
     unclear = rules.scan(text)
-    open_decisions = missing.find_missing(project_type, [])
-    items = unclear + open_decisions
 
+    # Step 2: AI extraction. Every quote is checked in code inside extract.
+    mode = "ai"
+    ai_error = None
+    ai_points = []
+    try:
+        ai_points = extract.extract_points(text, project_type)
+    except Exception as error:  # no key, timeout, network: fall back to rules-only
+        mode = "rules-only"
+        ai_error = f"{type(error).__name__}: {str(error)[:150]}"
+
+    # Step 3: merge. AI Confirmed always. AI Unclear only if the rules missed it.
+    confirmed = [p for p in ai_points if p["label"] == "Confirmed"]
+    extra_unclear = [
+        p for p in ai_points
+        if p["label"] == "Unclear" and not _overlaps(p, unclear)
+    ]
+    found = sorted(confirmed + unclear + extra_unclear, key=lambda i: i["start"])
+    c = u = 0
+    for item in found:
+        if item["label"] == "Confirmed":
+            c += 1
+            item["id"] = f"c{c}"
+        else:
+            u += 1
+            item["id"] = f"u{u}"
+
+    # Step 4: any decision the AI touched (Confirmed or Unclear) is not Missing.
+    covered = {p["decisionId"] for p in ai_points if p.get("decisionId")}
+    open_decisions = missing.find_missing(project_type, covered)
+
+    items = found + open_decisions
     built = brief.build(items)
-    return {
-        "mode": "rules-only",
+    result = {
+        "mode": mode,
         "truncated": truncated,
         "projectType": project_type,
         "items": items,
@@ -61,3 +96,6 @@ def review(text):
         "checklist": built["checklist"],
         "questions": built["questions"],
     }
+    if ai_error:
+        result["aiError"] = ai_error
+    return result
