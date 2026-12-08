@@ -3,8 +3,8 @@ import re
 from . import brief, extract, missing, rules
 
 MAX_CHARS = 5000
+VALID_TYPES = {"website", "app", "design", "content", "other"}
 
-# Words that hint at the project type. Code decides this, not the AI.
 KEYWORDS = {
     "website": [
         r"website", r"web site", r"landing page", r"web ?page",
@@ -35,42 +35,65 @@ def detect_project_type(text):
     return best
 
 
+def _resolve_project_type(project_type, text):
+    if isinstance(project_type, str):
+        cleaned = project_type.strip().lower()
+        if cleaned in VALID_TYPES:
+            return cleaned
+    return detect_project_type(text)
+
+
 def _overlaps(item, others):
     return any(
-        item["start"] < o["end"] and item["end"] > o["start"] for o in others
+        item["start"] < o["end"] and item["end"] > o["start"]
+        for o in others
     )
 
 
-def review(text):
-    # Empty text is an error. app.py catches it and shows a message.
-    if not text or not text.strip():
+def _add_question(point, decisions):
+    if point.get("question"):
+        return
+    by_id = {d["id"]: d for d in decisions}
+    decision = by_id.get(point.get("decisionId"))
+    if decision:
+        point["question"] = decision["question"]
+        point["priority"] = decision["priority"]
+    else:
+        quote = point.get("quote") or "this requirement"
+        point["question"] = f'Can you clarify "{quote}"?'
+        point["priority"] = 3
+
+
+def review(text, project_type=None):
+    if not isinstance(text, str) or not text.strip():
         raise ValueError("Empty request")
 
-    # Cut long text and remember that we did.
     truncated = len(text) > MAX_CHARS
     text = text[:MAX_CHARS]
+    project_type = _resolve_project_type(project_type, text)
 
-    project_type = detect_project_type(text)
-
-    # Step 1: rules (always run, no AI needed).
     unclear = rules.scan(text)
 
-    # Step 2: AI extraction. Every quote is checked in code inside extract.
     mode = "ai"
     ai_error = None
     ai_points = []
     try:
         ai_points = extract.extract_points(text, project_type)
-    except Exception as error:  # no key, timeout, network: fall back to rules-only
+    except Exception as error:
         mode = "rules-only"
         ai_error = f"{type(error).__name__}: {str(error)[:150]}"
+        print(f"[AI FALLBACK] {ai_error}")
 
-    # Step 3: merge. AI Confirmed always. AI Unclear only if the rules missed it.
     confirmed = [p for p in ai_points if p["label"] == "Confirmed"]
     extra_unclear = [
         p for p in ai_points
         if p["label"] == "Unclear" and not _overlaps(p, unclear)
     ]
+
+    decisions = missing.decisions_for(project_type)
+    for p in extra_unclear:
+        _add_question(p, decisions)
+
     found = sorted(confirmed + unclear + extra_unclear, key=lambda i: i["start"])
     c = u = 0
     for item in found:
@@ -81,12 +104,14 @@ def review(text):
             u += 1
             item["id"] = f"u{u}"
 
-    # Step 4: any decision the AI touched (Confirmed or Unclear) is not Missing.
+    # A decision is not Missing if the AI or the rules already touched it.
     covered = {p["decisionId"] for p in ai_points if p.get("decisionId")}
+    covered |= {u["decisionId"] for u in unclear if u.get("decisionId")}
     open_decisions = missing.find_missing(project_type, covered)
 
     items = found + open_decisions
     built = brief.build(items)
+
     result = {
         "mode": mode,
         "truncated": truncated,
