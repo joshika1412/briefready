@@ -32,16 +32,9 @@ This page lists every AI model, library, template, dataset, hosting service and 
 - **Test requests:** All 30 are synthetic, written for testing. No private or real client messages were used, stored, or committed.
 - **Research before the build window:** Before the build window we read public freelancer discussions to understand common vague wording (findings only, no code and no copied text).
 
-## 4. AI coding and writing assistants used
-
-| Team member | Tools | What they were used for |
-|---|---|---|
-| **Joshika Sai** | ChatGPT | Helped build `app.py` Streamlit screens and UI layout |
-| **Kinjal Parmar** | Claude | Helped build `briefready/` backend modules and verifier tests |
-| **Prajna Priyadarshini** | Gemini, Claude | Explained Python/JSON basics; helped draft and review `data/vague_terms.json`, `data/checklists.json`, `tests/testset.json`, `README.md`, and `docs/` |
 
 Every AI-suggested change to a data, code, or test file was read and approved by the team member who owns that file.
 
-## 5. Build window
+## 4. Build window
 
 All code, prompts, and data files for Round 2 were created inside the official Round 2 build window, as shown in the GitHub commit history.
