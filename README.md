@@ -4,7 +4,7 @@
 
 * **Live App:** [https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/](https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/) *(Free Streamlit apps sleep when idle; if prompted, click **Wake up** and wait a few seconds.)*
 * **Repository:** [https://github.com/joshika1412/briefready](https://github.com/joshika1412/briefready)
-* **Team:** Myriad — B Josika sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
+* **Team:** Myriad — B Joshika sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
 
 ---
 
