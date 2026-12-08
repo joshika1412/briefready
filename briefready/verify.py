@@ -14,23 +14,41 @@ def _char_pattern(ch):
     return re.escape(ch)
 
 
-def find_quote(text, quote):
-    """Return (start, end) of the quote inside the pasted text, or None.
 
-    Spaces and upper/lower case are ignored. Code finds the position, never
-    the AI. If the quote is not in the text, nothing is returned.
+def find_quote(text, quote):
+    """Return (start, end) of an exact quote inside the request, or None.
+
+    Ignores capitalization and repeated whitespace, but prevents
+    matching a quote that is only part of a larger word.
     """
-    if not isinstance(quote, str):
+    if not isinstance(text, str) or not isinstance(quote, str):
         return None
+
     quote = unicodedata.normalize("NFC", quote).strip()
     words = quote.split()
+
     if not words:
         return None
-    pattern = r"\s+".join("".join(_char_pattern(c) for c in w) for w in words)
+
+    pattern = r"\s+".join(
+        "".join(_char_pattern(c) for c in word)
+        for word in words
+    )
+
+    # Prevent partial-word matches.
+    if quote[0].isalnum() or quote[0] == "_":
+        pattern = r"(?<!\w)" + pattern
+
+    if quote[-1].isalnum() or quote[-1] == "_":
+        pattern += r"(?!\w)"
+
     match = re.search(pattern, text, re.IGNORECASE)
+
     if not match:
         return None
+
     return match.start(), match.end()
+
 
 
 def verify_points(text, data, valid_decision_ids):
