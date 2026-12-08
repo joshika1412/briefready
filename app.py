@@ -32,7 +32,11 @@ st.caption(
     "processed. Do not paste personal or confidential data."
 )
 
-text = st.text_area("Paste the client's request", height=150)
+text = st.text_area(
+    "Paste the client's request",
+    height=150,
+    max_chars=MAX_CHARS,
+)
 st.caption(f"{len(text)} / {MAX_CHARS} characters")
 
 if st.button("Review request"):
@@ -70,6 +74,9 @@ result = st.session_state.get("result")
 if result:
     text = st.session_state["text"]
     items = result["items"]
+    st.caption(
+        f"Detected project type: {result['projectType'].capitalize()}"
+    )
 
     if result["mode"] == "rules-only":
         st.warning("AI unavailable, showing rules-only results.")
