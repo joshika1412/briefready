@@ -6,7 +6,7 @@
 
 * **Repository:** https://github.com/joshika1412/briefready
 
-* **Team:** Myriad — Joshika sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
+* **Team:** Myriad — Joshika Sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
 
 ## 1. How to Access and Use the Website
 
@@ -27,7 +27,9 @@
 5. Scroll down to edit the **Draft brief** (built strictly from `Confirmed` items; everything else reads `To be confirmed`), **Deliverables checklist**, and **Questions for the client**, then use the top-right **Copy** icon on each box.
 
 [docs/review.png]
+
 [docs/brief.png]
+
 [docs/questions.png]
 
 ## 2. How BriefReady Works Internally
@@ -191,6 +193,6 @@ streamlit run app.py
 
 | Member | Role & Contributions | 
 | ----- | ----- | 
-| **Joshika sai** (Team Lead) | Streamlit frontend (`app.py`), side-by-side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
+| **Joshika Sai** (Team Lead) | Streamlit frontend (`app.py`), side-by-side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
 | **Kinjal Parmar** | Backend pipeline (`briefready/`), Gemini API integration (`extract.py`), substring verifier (`verify.py`), rules-only fallback, and debugging (`debug_ai.py`) | 
 | **Prajna Priyadarshini** | Vague-term lexicon (`data/vague_terms.json`), weighted checklists (`data/checklists.json`), 30-request test set (`tests/testset.json`), user testing, README, and disclosures | 
