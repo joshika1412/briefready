@@ -178,11 +178,10 @@ streamlit run app.py
 
 ## 9. Team Contributions
 
-| Member | Role & Contributions |
-| :--- | :--- |
-
-| **Joshika Sai** (Team Lead) | Streamlit frontend (`app.py`): side-by-side review, quote highlighting, editable brief and copy boxes, project-type banner. Streamlit Cloud deployment. First Gemini integration, quote verifier (`verify.py`) and its unit tests (`tests/test_verify.py`), `debug_ai.py` |
-| **Kinjal Parmar** | Rule scanner (`rules.py`), missing-decision check (`missing.py`), brief and question builder (`brief.py`), project-type detection and review pipeline (`pipeline.py`) |
-| **Prajna Priyadarshini** | Vague-term lexicon (`data/vague_terms.json`), weighted checklists (`data/checklists.json`), 30-request test set and runner (`tests/`), user testing, and docs (README, architecture, evaluation, user test, disclosures). Also tuned the AI prompt, retries and timeouts in `extract.py` and added relative-date rules in `rules.py` |
+| Member | Role | Contributions |
+| :--- | :--- | :--- |
+| **Joshika Sai**<br>(Team Lead) | Frontend, deployment and verifier | • Streamlit app (`app.py`): side-by-side review, quote highlighting, editable brief and copy boxes, project-type banner<br>• Streamlit Cloud deployment<br>• First Gemini integration (`extract.py`)<br>• Quote verifier (`verify.py`) and unit tests (`tests/test_verify.py`)<br>• Local AI check script (`debug_ai.py`) |
+| **Kinjal Parmar** | Rules, missing decisions and brief builder | • Rule scanner (`rules.py`)<br>• Missing-decision check (`missing.py`)<br>• Brief and question builder (`brief.py`)<br>• Project-type detection and review pipeline (`pipeline.py`) |
+| **Prajna Priyadarshini** | Data, evaluation and documentation | • Vague-term lexicon (`data/vague_terms.json`)<br>• Weighted checklists (`data/checklists.json`)<br>• 30-request test set and runner (`tests/testset.json`, `tests/run.py`)<br>• User testing and docs (README, architecture, evaluation, user test, disclosures)<br>• AI prompt, retry and timeout tuning (`extract.py`) and relative-date rules (`rules.py`) |
 
 
