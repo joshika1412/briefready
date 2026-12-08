@@ -185,6 +185,6 @@ streamlit run app.py
 
 | Member | Role & Contributions | 
 | ----- | ----- | 
-| **B Joshika sai** (Team Lead) | Streamlit frontend (`app.py`), side by side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
+| **Joshika sai** (Team Lead) | Streamlit frontend (`app.py`), side by side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
 | **Kinjal Parmar** | Backend pipeline (`briefready/`), Gemini API integration (`extract.py`), substring verifier (`verify.py`), rules-only fallback, and debugging (`debug_ai.py`) | 
 | **Prajna Priyadarshini** | Vague-term lexicon (`data/vague_terms.json`), weighted checklists (`data/checklists.json`), 30 request test set (`tests/testset.json`), user testing, README, and disclosures | 
