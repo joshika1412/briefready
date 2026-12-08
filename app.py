@@ -74,9 +74,9 @@ result = st.session_state.get("result")
 if result:
     text = st.session_state["text"]
     items = result["items"]
-    st.caption(
-        f"Detected project type: {result['projectType'].capitalize()}"
-    )
+    st.info(
+    f"Detected project type: {result['projectType'].capitalize()}"
+)
 
     if result["mode"] == "rules-only":
         st.warning("AI unavailable, showing rules-only results.")
