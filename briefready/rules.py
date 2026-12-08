@@ -4,55 +4,54 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "vague_terms.json"
 
-MONTH = (
-    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
-    r"jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|"
-    r"dec(?:ember)?)"
-)
+DEADLINE_QUESTION = "What is the deadline as a date?"
+WEEKDAY = r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
 
-# (category, pattern, reason, question, priority)
+# Words that are not vague in certain contexts.
+NON_VAGUE_CONTEXT = {
+    "clean": re.compile(
+        r"\bclean\s+(?:up\s+)?(?:data|duplicates|rows|records|csv|excel|files|logs)\b",
+        re.IGNORECASE,
+    ),
+}
+
+# Patterns for unclear dates.
+# Exact dates like "20 Dec" and ISO dates like "2026-12-20"
+# are not flagged.
+# (category, pattern, reason, question, priority, decisionId)
 PATTERNS = [
     (
         "date",
         r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b",
-        "A date written in numbers can be read in more than one way",
-        "Can you confirm this date, including the year?",
+        "A date written in numbers can be read as day/month or month/day",
+        "Which date do you mean (day, month and year)?",
         1,
+        "deadline",
     ),
     (
         "date",
-        r"\b\d{1,2}(?:st|nd|rd|th)?\s+" + MONTH + r"\b(?:\s+\d{4})?",
-        "The date has no year or time, so it may be read in more than one way",
-        "Can you confirm this date, including the year?",
+        r"\b(?:tomorrow|today|tonight)\b",
+        "A relative date with no exact day",
+        DEADLINE_QUESTION,
         1,
+        "deadline",
     ),
     (
         "date",
-        r"\b" + MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?\b(?:,?\s+\d{4})?",
-        "The date has no year or time, so it may be read in more than one way",
-        "Can you confirm this date, including the year?",
+        r"\b(?:(?:before|by|on|this|next|coming|till|until)\s+)*"
+        + WEEKDAY + r"\b",
+        "A weekday with no exact date",
+        DEADLINE_QUESTION,
         1,
+        "deadline",
     ),
     (
-        "constraint",
-        r"(?:[\u20b9$\u20ac\u00a3]|(?<![a-z])(?:rs\.?|inr|usd))\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|lakh|lakhs|crore|m)\b)?",
-        "An amount alone does not say if it is the total budget or what it covers",
-        "Is this the total budget, and what must it cover?",
-        2,
-    ),
-    (
-        "constraint",
-        r"\b\d[\d,]*(?:\.\d+)?\s?(?:rupees|dollars|usd|inr|k)\b",
-        "An amount alone does not say if it is the total budget or what it covers",
-        "Is this the total budget, and what must it cover?",
-        2,
-    ),
-    (
-        "constraint",
-        r"\b\d+\b",
-        "A number alone can be read in more than one way",
-        "What exactly does this number refer to?",
-        3,
+        "date",
+        r"\b(?:in\s+)?\d+\s*(?:days?|weeks?|months?)\b",
+        "A length of time with no calendar date",
+        DEADLINE_QUESTION,
+        1,
+        "deadline",
     ),
 ]
 
@@ -60,29 +59,56 @@ PATTERNS = [
 def load_terms():
     with open(DATA_FILE, encoding="utf-8") as f:
         data = json.load(f)
+
     if isinstance(data, dict):
         for value in data.values():
             if isinstance(value, list):
                 data = value
                 break
-    return data
+
+    # Longer phrases are checked first.
+    return sorted(data, key=lambda e: -len(e["term"]))
 
 
 def _overlaps(start, end, taken):
-    return any(start < t_end and end > t_start for t_start, t_end in taken)
+    return any(
+        start < t_end and end > t_start
+        for t_start, t_end in taken
+    )
+
+
+def _is_non_vague_in_context(term, text, start, end):
+    rule = NON_VAGUE_CONTEXT.get(term.lower())
+
+    if not rule:
+        return False
+
+    return any(
+        m.start() <= start and end <= m.end()
+        for m in rule.finditer(text)
+    )
 
 
 def scan(text):
     hits = []
     taken = []
 
-    # 1. Vague terms from Prajna's list (first match of each term).
+    # 1. Detect vague terms.
     for entry in load_terms():
         term = entry["term"]
         pattern = r"(?<!\w)" + re.escape(term) + r"(?!\w)"
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match and not _overlaps(match.start(), match.end(), taken):
+
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            if _overlaps(match.start(), match.end(), taken):
+                continue
+
+            if _is_non_vague_in_context(
+                term, text, match.start(), match.end()
+            ):
+                continue
+
             taken.append((match.start(), match.end()))
+
             hits.append({
                 "category": "constraint",
                 "point": term.capitalize(),
@@ -91,14 +117,18 @@ def scan(text):
                 "reason": entry["reason"],
                 "question": entry["question"],
                 "priority": entry["priority"],
+                "decisionId": entry.get("decisionId"),
             })
+            break
 
-    # 2. Dates, money amounts and numbers (every match).
-    for category, pattern, reason, question, priority in PATTERNS:
+    # 2. Detect unclear dates and durations.
+    for category, pattern, reason, question, priority, decision_id in PATTERNS:
         for match in re.finditer(pattern, text, re.IGNORECASE):
             if _overlaps(match.start(), match.end(), taken):
                 continue
+
             taken.append((match.start(), match.end()))
+
             hits.append({
                 "category": category,
                 "point": match.group(0).strip().capitalize(),
@@ -107,11 +137,14 @@ def scan(text):
                 "reason": reason,
                 "question": question,
                 "priority": priority,
+                "decisionId": decision_id,
             })
 
-    # 3. Sort by position and build the final items.
+    # 3. Sort results by their position in the request.
     hits.sort(key=lambda h: h["start"])
+
     items = []
+
     for number, hit in enumerate(hits, 1):
         items.append({
             "id": f"u{number}",
@@ -124,5 +157,7 @@ def scan(text):
             "reason": hit["reason"],
             "question": hit["question"],
             "priority": hit["priority"],
+            "decisionId": hit["decisionId"],
         })
+
     return items
