@@ -1,16 +1,16 @@
 # BriefReady
 
-**BriefReady** turns a vague client message into a structured project brief where every fact is backed by an exact quote from the client, and anything unstated becomes a prioritised question, never a guessed assumption (**evidence or silence**).
+**BriefReady** turns a vague client message into a structured project brief where every fact is backed by an exact quote from the client, and anything unstated becomes a prioritised question—never a guessed assumption (**evidence or silence**).
 
-* **Live App:** [https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/](https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/) *(Free Streamlit apps sleep when idle; if prompted, click **Wake up** and wait a few seconds.)*
-  
-* **Repository:** <https://github.com/joshika1412/briefready>
+* **Live App:** https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/ *(Free Streamlit apps sleep when idle; if prompted, click **Wake up** and wait a few seconds.)*
 
-* **Team:** Myriad — B Joshika sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
+* **Repository:** https://github.com/joshika1412/briefready
+
+* **Team:** Myriad — Joshika sai (Team Lead), Kinjal Parmar, Prajna Priyadarshini
 
 ## 1. How to Access and Use the Website
 
-1. Open the live app:
+1. Open the live app: https://briefready-gbrbvzhtwbyhp2mw7dwx8n.streamlit.app/
 
 2. Paste a client request (up to 5,000 characters) into **Paste the client's request**. For a quick test, try:
 
@@ -18,15 +18,17 @@
 
 3. Click **Review request** and wait a few seconds for the spinner to finish.
 
-4. Check the **Detected project type** banner at the top and review the side by side output:
+4. Check the **Detected project type** banner at the top and review the side-by-side output:
 
    * **Left panel (Original request):** Shows the client's message; click **Show in text** on any review card to highlight its exact quote in place.
 
    * **Right panel (Review):** Lists every **Confirmed**, **Unclear**, and **Missing** item with quotes, reasons, and clarifying questions.
 
-5. Scroll down to edit the **Draft brief** (built strictly from `Confirmed` items; everything else reads `To be confirmed`), **Deliverables checklist**, and **Questions for the client**, then use the top right **Copy** icon on each box.
+5. Scroll down to edit the **Draft brief** (built strictly from `Confirmed` items; everything else reads `To be confirmed`), **Deliverables checklist**, and **Questions for the client**, then use the top-right **Copy** icon on each box.
 
-*(Tip: To add live UI screenshots to this README, upload PNGs to `docs/screenshots/` and embed them here with `![BriefReady UI](docs/screenshots/review.png)`.)*
+[docs/review.png]
+[docs/brief.png]
+[docs/questions.png]
 
 ## 2. How BriefReady Works Internally
 
@@ -63,7 +65,6 @@ Client Message (max 5,000 chars)
        ▼
 Side-by-Side Streamlit UI (app.py) — Highlight, Edit, and One-Click Copy
 
-
 ```
 
 ## 3. Repository Structure
@@ -87,12 +88,13 @@ briefready/
 │   └── checklists.json        # Weighted decision checklists for website, app, design, content, and other
 ├── tests/                     # Evaluation assets & unit tests
 │   ├── testset.json           # 30 hand-labelled synthetic requests (realistic, one-liners, contradictions, Hinglish, injections)
+│   ├── run.py                 # Runs all 30 test cases and reports quote validity, recall, and timing
 │   └── test_verify.py         # Unit tests for find_quote and verify_points (partial-word, fake quotes, schema)
 └── docs/                      # Project documentation
+    ├── architecture.md        # Pipeline flow, module responsibilities, and Round 1 to Round 2 stack note
     ├── disclosures.md         # Full disclosure of AI models, libraries, hosting, and AI coding tools
     ├── user-test.md           # Usability test notes and fixes from student/freelancer testers
     └── evaluation.md          # Evaluation summary against tests/testset.json
-
 
 ```
 
@@ -108,7 +110,7 @@ briefready/
 
 ## 5. Response Time, Timing Logs, and Debugging
 
-BriefReady may take approximately **5–15 seconds** to process a client request, depending on the complexity of the input and the response time of the Gemini API. This delay occurs because the application sends the request to the AI model for structured extraction, followed by code based quote verification (with up to one automatic retry if a quote fails validation) and template generation. Because AI processing involves an external API call, response times naturally vary between requests.
+BriefReady may take approximately **5–15 seconds** to process a client request, depending on the complexity of the input and the response time of the Gemini API. This delay occurs because the application sends the request to the AI model for structured extraction, followed by code-based quote verification (with up to one automatic retry if a quote fails validation) and template generation. Because AI processing involves an external API call, response times naturally vary between requests.
 
 To monitor and debug performance, we added `time.perf_counter()` timing logs across the pipeline:
 
@@ -124,13 +126,13 @@ To monitor and debug performance, we added `time.perf_counter()` timing logs acr
 
 BriefReady is built so users never hit a crash or blank screen:
 
-* **Empty or oversized input:** Empty submissions trigger a clear warning; inputs over 5,000 characters are truncated cleanly with an on screen notice (`truncated: True`).
+* **Empty or oversized input:** Empty submissions trigger a clear warning; inputs over 5,000 characters are truncated cleanly with an on-screen notice (`truncated: True`).
 
-* **Transient API errors & retries:** On temporary HTTP errors (`429`, `500`, `502`, `503`, `504`) or timeouts, `extract.py` retries and automatically fails over from `gemini-3.5-flash-lite` to `gemini-3.5-flash`.
+* **Transient API errors & retries:** On temporary HTTP errors (`429`, `500`, `502`, `503`, `504`) or timeouts, `extract.py` retries within a 12-second total budget and automatically fails over from `gemini-3.5-flash-lite` to `gemini-3.5-flash`.
 
-* **Rules-only fallback (`mode: "rules-only"`):** If `LLM_API_KEY` is missing, the API times out, or all retries fail, `pipeline.py` catches the exception, keeps the deterministic `rules.py` and `missing.py` outputs, and displays a visible warning banner (*"AI unavailable, showing rules only results"*) so the freelancer still gets vague term flags and checklist questions.
+* **Rules-only fallback (`mode: "rules-only"`):** If `LLM_API_KEY` is missing, the API times out, or all retries fail, `pipeline.py` catches the exception, keeps the deterministic `rules.py` and `missing.py` outputs, and displays a visible warning banner (*"AI unavailable, showing rules-only results"*) so the freelancer still gets vague-term flags and checklist questions.
 
-* **Privacy & prompt-injection guardrails:** Requests are processed in memory (never stored), passed inside `<request>` delimiters as data-only input, and never sent to clients automatically.
+* **Privacy & prompt-injection guardrails:** Requests are processed in memory (never stored), passed inside random per-call `<request_...>` delimiters as data-only input, and never sent to clients automatically.
 
 ## 7. Local Setup and Deployment
 
@@ -154,7 +156,6 @@ pip install -r requirements.txt
 # 4. Run the app
 streamlit run app.py
 
-
 ```
 
 ### Configure the Gemini API Key Safely
@@ -165,26 +166,31 @@ streamlit run app.py
   LLM_API_KEY = "your-gemini-api-key"
   
   
+  
+  
+  
+  
+  
   ```
 
 * **On Streamlit Community Cloud:** Open **Manage app → Settings → Secrets**, paste the same `LLM_API_KEY = "..."` line, save, and reboot the app. Every push to `main` automatically redeploys the live site.
 
 ## 8. Changes from Round 1 & Round 3 Roadmap
 
-* **What changed from Round 1:** We switched from React + Express (Vercel/Render) to a unified **Python + Streamlit** app on Streamlit Community Cloud so the team could build and deploy faster while keeping the exact same anti hallucination verifier and fallback design. We added an `other` project-type checklist, scoped the synthetic test set to 30 labelled requests, and deferred the full-text ambiguity heat map and weighted clarity score to keep the core workflow reliable.
+* **What changed from Round 1:** We switched from React + Express (Vercel/Render) to a unified **Python + Streamlit** app on Streamlit Community Cloud so the team could build and deploy faster while keeping the exact same anti-hallucination verifier and fallback design. We added an `other` project-type checklist, scoped the synthetic test set to 30 labelled requests, and deferred the full-text ambiguity heat map and weighted clarity score to keep the core workflow reliable.
 
 * **Committed Round 3 improvements:**
 
-  1. **Reply merge:** Paste the client's follow up answers so matched questions close and `To be confirmed` fields upgrade to `Confirmed` with new verified quotes.
+  1. **Visual Requirement Selection:** Provide visual style examples for design-related requirements so clients can pick their preferred style directly instead of describing it in words.
 
-  2. **Hindi and mixed-language (Hinglish) support:** Full mixed language extraction and original text quote verification.
+  2. **Reliability Evaluation Dashboard:** Add an in-app evaluation dashboard displaying quote verification rate, false-confirm rate, and recall metrics on the test dataset.
 
-  3. **Export and brief comparison:** Download briefs as PDF or Markdown and view a side by side diff across versions.
+  3. **Interactive Requirement Editing:** Let users edit, correct, or update extracted requirements directly in the app and automatically regenerate the project brief, checklist, and questions.
 
 ## 9. Team Contributions
 
 | Member | Role & Contributions | 
 | ----- | ----- | 
-| **Joshika sai** (Team Lead) | Streamlit frontend (`app.py`), side by side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
+| **Joshika sai** (Team Lead) | Streamlit frontend (`app.py`), side-by-side review, quote highlighting, editable brief/copy controls, Streamlit Cloud deployment, and UI fixes | 
 | **Kinjal Parmar** | Backend pipeline (`briefready/`), Gemini API integration (`extract.py`), substring verifier (`verify.py`), rules-only fallback, and debugging (`debug_ai.py`) | 
-| **Prajna Priyadarshini** | Vague-term lexicon (`data/vague_terms.json`), weighted checklists (`data/checklists.json`), 30 request test set (`tests/testset.json`), user testing, README, and disclosures | 
+| **Prajna Priyadarshini** | Vague-term lexicon (`data/vague_terms.json`), weighted checklists (`data/checklists.json`), 30-request test set (`tests/testset.json`), user testing, README, and disclosures | 
