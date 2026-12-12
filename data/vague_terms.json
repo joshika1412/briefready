@@ -1,62 +1,809 @@
 [
-  {"term": "asap", "reason": "No calendar date or turnaround time given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "as soon as possible", "reason": "No calendar date or turnaround time given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "quickly", "reason": "No date or duration given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "quick", "reason": "No date or duration given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "soon", "reason": "Open-ended timeframe with no target date", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "urgent", "reason": "Urgency stated without a concrete date", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "right away", "reason": "No specific delivery date given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "fast", "reason": "Could mean fast delivery or fast performance", "question": "Do you mean fast delivery (by which date?) or speed and performance targets?", "priority": 1},
-  {"term": "jaldi", "reason": "Urgency stated with no calendar date", "question": "Exact kis date tak delivery chahiye?", "priority": 1, "decisionId": "deadline"},
-  {"term": "in a few days", "reason": "A few days is not a fixed number", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "next week", "reason": "A relative date with no exact day", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "whenever", "reason": "No deadline given", "question": "What is the deadline as a date?", "priority": 1, "decisionId": "deadline"},
-  {"term": "cheap", "reason": "No budget figure given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "affordable", "reason": "Affordable depends on the person and no amount was given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "reasonable", "reason": "No price limit given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "budget friendly", "reason": "Shows cost concern but no budget figure", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "low budget", "reason": "No budget figure given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "small budget", "reason": "No budget figure given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "not too expensive", "reason": "No upper limit given", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "negotiable", "reason": "Negotiable gives no starting number", "question": "What is the budget?", "priority": 1, "decisionId": "budget"},
-  {"term": "budget tight", "reason": "No budget cap given", "question": "What is your maximum budget so we can scope the work to fit?", "priority": 1, "decisionId": "budget"},
-  {"term": "budget is tight", "reason": "No budget cap given", "question": "What is your maximum budget so we can scope the work to fit?", "priority": 1, "decisionId": "budget"},
-  {"term": "sasta", "reason": "No budget figure given", "question": "Aapka approximate budget range kitna hai?", "priority": 1, "decisionId": "budget"},
-  {"term": "simple", "reason": "Does not say which pages or features are included", "question": "Which exact pages or features must be in the simple version?", "priority": 1},
-  {"term": "simple sa", "reason": "Does not say which pages or features are included", "question": "Is simple version mein kaunse exact pages ya features chahiye?", "priority": 1},
-  {"term": "basic", "reason": "Core deliverables are not listed", "question": "Which exact features are must-haves in the basic version?", "priority": 1},
-  {"term": "small", "reason": "Size or page count is not defined", "question": "How many pages, screens or items does small mean here?", "priority": 2},
-  {"term": "a few pages", "reason": "A few is not a number", "question": "How many pages do you need?", "priority": 2},
-  {"term": "a few screens", "reason": "A few is not a number", "question": "How many screens do you need?", "priority": 2},
-  {"term": "standard", "reason": "Assumes default features that were not listed", "question": "Which specific deliverables do you expect as standard?", "priority": 2},
-  {"term": "complete", "reason": "No definition of done given", "question": "What exact deliverables must be finished for you to sign off?", "priority": 2},
-  {"term": "like amazon", "reason": "Names a huge platform without saying which features are needed", "question": "Which specific features from Amazon do you need in the first version (for example catalog, cart, checkout)?", "priority": 1},
-  {"term": "like uber", "reason": "Names a complex app without defining the first version", "question": "Which exact user flows from Uber do you need in the first version?", "priority": 1},
-  {"term": "etc.", "reason": "Open-ended list leaves deliverables undefined", "question": "Could you list the remaining items you meant by etc.?", "priority": 2},
-  {"term": "and all", "reason": "Open-ended phrase leaves extra deliverables unstated", "question": "What exact items are included in and all?", "priority": 2},
-  {"term": "as discussed", "reason": "Refers to an earlier conversation that is not written here", "question": "Can you write down what was agreed?", "priority": 2},
-  {"term": "modern", "reason": "Style depends on taste and no examples were given", "question": "Can you share two or three websites you consider modern?", "priority": 2},
-  {"term": "clean", "reason": "Visual preference with no reference given", "question": "Can you share a reference link for the clean look you want?", "priority": 2},
-  {"term": "minimal", "reason": "Unclear how much content or detail is wanted", "question": "Do you have one or two examples of the minimal style you prefer?", "priority": 2},
-  {"term": "professional", "reason": "Tone and branding expectation depend on taste", "question": "Do you have brand guidelines or two or three examples of professional work you like?", "priority": 2},
-  {"term": "premium", "reason": "Could mean a high price, high quality or a luxury look", "question": "What examples represent premium to you?", "priority": 2},
-  {"term": "sleek", "reason": "Visual style term with no examples", "question": "Can you share one or two examples of the sleek look you have in mind?", "priority": 2},
-  {"term": "attractive", "reason": "Visual goal with no colours, layouts or references", "question": "Which colours, layouts or reference sites do you find attractive?", "priority": 2},
-  {"term": "nice", "reason": "No clear style or quality criteria", "question": "What specific look or outcome would feel right to you?", "priority": 3},
-  {"term": "high quality", "reason": "Quality is not measurable as written", "question": "What would high quality look like for this project?", "priority": 3},
-  {"term": "high-quality", "reason": "Quality is not measurable as written", "question": "What would high quality look like for this project?", "priority": 3},
-  {"term": "achha", "reason": "Quality term with no examples", "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?", "priority": 3},
-  {"term": "accha", "reason": "Quality term with no examples", "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?", "priority": 3},
-  {"term": "acha", "reason": "Quality term with no examples", "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?", "priority": 3},
-  {"term": "user-friendly", "reason": "No target users or key tasks given", "question": "Who are the main users, and what key action must be easiest for them?", "priority": 2},
-  {"term": "intuitive", "reason": "Ease of use is not defined", "question": "Which user flow matters most to get right on the first try?", "priority": 2},
-  {"term": "responsive", "reason": "Unclear which devices matter most", "question": "Should we prioritise mobile, desktop, or both equally?", "priority": 2},
-  {"term": "seamless", "reason": "Unclear which tools or steps must connect", "question": "Are there external tools or steps that need to connect seamlessly?", "priority": 2},
-  {"term": "scalable", "reason": "No expected traffic or user numbers given", "question": "Roughly how many users or requests do you expect at launch?", "priority": 2},
-  {"term": "flexible", "reason": "Unclear whether scope, time or budget is flexible", "question": "Which part is flexible: the deadline, the feature list or the budget?", "priority": 2},
-  {"term": "later", "reason": "No date given for when client materials will arrive", "question": "By what exact date will you send those materials?", "priority": 3},
-  {"term": "baad mein", "reason": "Handover is postponed with no date", "question": "Yeh content ya assets exact kis date tak mil jayenge?", "priority": 3},
-  {"term": "baad me", "reason": "Handover is postponed with no date", "question": "Yeh content ya assets exact kis date tak mil jayenge?", "priority": 3},
-  {"term": "dekh lenge", "reason": "Decision left open", "question": "Kya hum isse abhi final kar sakte hain taaki quote accurate rahe?", "priority": 2},
-  {"term": "minor changes", "reason": "Minor is subjective and no limit was given", "question": "How many rounds of changes are included?", "priority": 3}
+  {
+    "term": "asap",
+    "reason": "No calendar date or turnaround time given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "quickly",
+    "reason": "No date or duration given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "soon",
+    "reason": "Open-ended timeframe with no target date",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "urgent",
+    "reason": "Urgency stated without a concrete date",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "right away",
+    "reason": "No specific delivery date given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "fast",
+    "reason": "Could mean fast delivery or fast performance",
+    "question": "Do you mean fast delivery (by which date?) or speed and performance targets?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "jaldi",
+    "reason": "Urgency stated with no calendar date",
+    "question": "Exact kis date tak delivery chahiye?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "cheap",
+    "reason": "No budget figure given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "affordable",
+    "reason": "Affordable depends on the person and no amount was given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "reasonable",
+    "reason": "No price limit given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "budget friendly",
+    "reason": "Shows cost concern but no budget figure",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "budget tight",
+    "reason": "No budget cap given",
+    "question": "What is your maximum budget so we can scope the work to fit?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "sasta",
+    "reason": "No budget figure given",
+    "question": "Aapka approximate budget range kitna hai?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "simple",
+    "reason": "Does not say which pages or features are included",
+    "question": "Which exact pages or features must be in the simple version?",
+    "priority": 1
+  },
+  {
+    "term": "simple sa",
+    "reason": "Does not say which pages or features are included",
+    "question": "Is simple version mein kaunse exact pages ya features chahiye?",
+    "priority": 1
+  },
+  {
+    "term": "basic",
+    "reason": "Core deliverables are not listed",
+    "question": "Which exact features are must-haves in the basic version?",
+    "priority": 1
+  },
+  {
+    "term": "modern",
+    "reason": "Style depends on taste and no examples were given",
+    "question": "Can you share two or three websites you consider modern?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "clean",
+    "reason": "Visual preference with no reference given",
+    "question": "Can you share a reference link for the clean look you want?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "minimal",
+    "reason": "Unclear how much content or detail is wanted",
+    "question": "Do you have one or two examples of the minimal style you prefer?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "professional",
+    "reason": "Tone and branding expectation depend on taste",
+    "question": "Do you have brand guidelines or two or three examples of professional work you like?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "premium",
+    "reason": "Could mean a high price, high quality or a luxury look",
+    "question": "What examples represent premium to you?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "sleek",
+    "reason": "Visual style term with no examples",
+    "question": "Can you share one or two examples of the sleek look you have in mind?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "attractive",
+    "reason": "Visual goal with no colours, layouts or references",
+    "question": "Which colours, layouts or reference sites do you find attractive?",
+    "priority": 2,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "like amazon",
+    "reason": "Names a huge platform without saying which features are needed",
+    "question": "Which specific features from Amazon do you need in the first version (for example catalog, cart, checkout)?",
+    "priority": 1
+  },
+  {
+    "term": "like uber",
+    "reason": "Names a complex app without defining the first version",
+    "question": "Which exact user flows from Uber do you need in the first version?",
+    "priority": 1
+  },
+  {
+    "term": "user-friendly",
+    "reason": "No target users or key tasks given",
+    "question": "Who are the main users, and what key action must be easiest for them?",
+    "priority": 2
+  },
+  {
+    "term": "intuitive",
+    "reason": "Ease of use is not defined",
+    "question": "Which user flow matters most to get right on the first try?",
+    "priority": 2
+  },
+  {
+    "term": "responsive",
+    "reason": "Unclear which devices matter most",
+    "question": "Should we prioritise mobile, desktop, or both equally?",
+    "priority": 2
+  },
+  {
+    "term": "seamless",
+    "reason": "Unclear which tools or steps must connect",
+    "question": "Are there external tools or steps that need to connect seamlessly?",
+    "priority": 2
+  },
+  {
+    "term": "scalable",
+    "reason": "No expected traffic or user numbers given",
+    "question": "Roughly how many users or requests do you expect at launch?",
+    "priority": 2
+  },
+  {
+    "term": "standard",
+    "reason": "Assumes default features that were not listed",
+    "question": "Which specific deliverables do you expect as standard?",
+    "priority": 2
+  },
+  {
+    "term": "flexible",
+    "reason": "Unclear whether scope, time or budget is flexible",
+    "question": "Which part is flexible: the deadline, the feature list or the budget?",
+    "priority": 2
+  },
+  {
+    "term": "few",
+    "reason": "Exact count of pages, screens, or items is missing",
+    "question": "How many exact pages or items do you have in mind?",
+    "priority": 2
+  },
+  {
+    "term": "some",
+    "reason": "Unspecified quantity or scope boundary",
+    "question": "Can you list the exact items or count you need?",
+    "priority": 2
+  },
+  {
+    "term": "etc",
+    "reason": "Open-ended list leaves deliverables undefined",
+    "question": "Could you list the remaining items you meant by 'etc.'?",
+    "priority": 2
+  },
+  {
+    "term": "and all",
+    "reason": "Open-ended phrase leaves extra deliverables unstated",
+    "question": "What exact items are included in and all?",
+    "priority": 2
+  },
+  {
+    "term": "later",
+    "reason": "No date given for when client materials will arrive",
+    "question": "By what exact date will you send those materials?",
+    "priority": 3,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "baad mein",
+    "reason": "Handover is postponed with no date",
+    "question": "Yeh content ya assets exact kis date tak mil jayenge?",
+    "priority": 3,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "dekh lenge",
+    "reason": "Decision left open",
+    "question": "Kya hum isse abhi final kar sakte hain taaki quote accurate rahe?",
+    "priority": 2
+  },
+  {
+    "term": "nice",
+    "reason": "No clear style or quality criteria",
+    "question": "What specific look or outcome would feel right to you?",
+    "priority": 3
+  },
+  {
+    "term": "good",
+    "reason": "No measurable acceptance criteria",
+    "question": "What must be ready for you to call the final result good?",
+    "priority": 3
+  },
+  {
+    "term": "achha",
+    "reason": "Quality term with no examples",
+    "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?",
+    "priority": 3,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "small",
+    "reason": "Size or page count is not defined",
+    "question": "How many pages, screens or items does small mean here?",
+    "priority": 2
+  },
+  {
+    "term": "complete",
+    "reason": "No definition of done given",
+    "question": "What exact deliverables must be finished for you to sign off?",
+    "priority": 2
+  },
+  {
+    "term": "full",
+    "reason": "Unclear whether full means end-to-end build, hosting, and content",
+    "question": "Does 'full' include design, development, content, and deployment?",
+    "priority": 2
+  },
+  {
+    "term": "thoda",
+    "reason": "Hinglish qualifier without a measurable amount or scope",
+    "question": "What exact change or quantity do you want here?",
+    "priority": 2
+  },
+  {
+    "term": "thoda sa",
+    "reason": "Hinglish qualifier without a measurable amount or scope",
+    "question": "What exact change or quantity do you want here?",
+    "priority": 2
+  },
+  {
+    "term": "kal",
+    "reason": "Relative Hinglish date ('tomorrow') without a fixed calendar date",
+    "question": "What is the exact calendar date and time for this deadline?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "parso",
+    "reason": "Relative Hinglish date ('day after tomorrow') without a fixed calendar date",
+    "question": "What is the exact calendar date for this deadline?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "agle hafte",
+    "reason": "Relative Hinglish timeframe ('next week') without an exact date",
+    "question": "Which exact day and date next week do you need this ready?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "is hafte",
+    "reason": "Relative Hinglish timeframe ('this week') without an exact date",
+    "question": "Which exact day and date this week is the deadline?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "jaldi se",
+    "reason": "Hinglish urgency phrase with no calendar date",
+    "question": "What is the exact deadline as a calendar date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "achha sa",
+    "reason": "Subjective Hinglish style word without visual references",
+    "question": "Which visual style card or reference site matches what you have in mind?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "accha",
+    "reason": "Quality term with no examples",
+    "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?",
+    "priority": 3,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "mast",
+    "reason": "Subjective Hinglish praise word with no concrete visual direction",
+    "question": "Which visual style card or example best matches the look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "kam budget",
+    "reason": "Hinglish budget phrase without a rupee figure or range",
+    "question": "What is your exact budget or budget range in rupees?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "minimalist",
+    "reason": "Subjective visual style term without layout or palette specifics",
+    "question": "Which visual style card or reference matches your preferred minimalist look?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "neat",
+    "reason": "Subjective visual term without concrete layout criteria",
+    "question": "Which visual style card best matches the neat look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "stylish",
+    "reason": "Subjective visual style term without references",
+    "question": "Which visual style card or reference site fits the look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "bold",
+    "reason": "Subjective design term without palette or typography specifics",
+    "question": "Which visual style card matches the bold look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "trendy",
+    "reason": "Subjective style term that means different things to different people",
+    "question": "Which visual style card or current site should we use as a reference?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "high quality",
+    "reason": "Quality is not measurable as written",
+    "question": "What would high quality look like for this project?",
+    "priority": 3,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "corporate",
+    "reason": "Broad visual tone without brand colours or layout references",
+    "question": "Which visual style card or brand guideline should we follow?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "luxury",
+    "reason": "Subjective style term without palette or typography details",
+    "question": "Which visual style card matches the luxury feel you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "classy",
+    "reason": "Subjective style term without concrete visual references",
+    "question": "Which visual style card best fits the classy look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "elegant",
+    "reason": "Subjective style term without concrete visual references",
+    "question": "Which visual style card best fits the elegant look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "friendly",
+    "reason": "Subjective visual or tone word without examples",
+    "question": "Which visual style card or tone example matches what you mean by friendly?",
+    "priority": 2
+  },
+  {
+    "term": "good looking",
+    "reason": "Subjective visual term with no measurable design direction",
+    "question": "Which visual style card or reference website looks right to you?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "vibrant",
+    "reason": "Subjective colour direction without a specific palette",
+    "question": "Which visual style card or colour palette matches the vibrant feel you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "creative",
+    "reason": "Broad visual term without specific layout or style references",
+    "question": "Which visual style card or example best shows the creative direction you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "aesthetic",
+    "reason": "Subjective design buzzword with no defined palette or typography",
+    "question": "Which visual style card matches the aesthetic you have in mind?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "editorial",
+    "reason": "Broad layout style without typography or grid references",
+    "question": "Which visual style card or publication layout should we match?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "high-quality",
+    "reason": "Quality is not measurable as written",
+    "question": "What would high quality look like for this project?",
+    "priority": 3,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "acha",
+    "reason": "Quality term with no examples",
+    "question": "Koi 2 ya 3 reference links share kar sakte hain jo aapko pasand aaye?",
+    "priority": 3,
+    "hasStylePicker": true,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "calm",
+    "reason": "Subjective mood/visual term without palette or layout specifics",
+    "question": "Which visual style card or reference site matches 'calm'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "classic",
+    "reason": "Subjective style term without visual references",
+    "question": "Which visual style card or reference site matches 'classic'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "cutting edge",
+    "reason": "Subjective style buzzword without concrete visual direction",
+    "question": "Which visual style card or reference site matches 'cutting edge'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "eye-catching",
+    "reason": "Subjective visual term without specific colour or layout references",
+    "question": "Which visual style card or reference site matches 'eye-catching'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "formal",
+    "reason": "Broad tone/visual direction without brand guidelines",
+    "question": "Which visual style card or reference site matches 'formal'?",
+    "priority": 2
+  },
+  {
+    "term": "fresh",
+    "reason": "Subjective visual term without concrete references",
+    "question": "Which visual style card or reference site matches 'fresh'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "fun",
+    "reason": "Subjective tone/visual direction without palette or layout specifics",
+    "question": "Which visual style card or reference site matches 'fun'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "good quality",
+    "reason": "Subjective quality term without measurable standards",
+    "question": "Which visual style card or reference site matches 'good quality'?",
+    "priority": 2
+  },
+  {
+    "term": "high-end",
+    "reason": "Subjective style term without palette or typography specifics",
+    "question": "Which visual style card or reference site matches 'high-end'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "natural",
+    "reason": "Subjective visual term without colour or imagery references",
+    "question": "Which visual style card or reference site matches 'natural'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "organic",
+    "reason": "Subjective visual style term without layout or colour references",
+    "question": "Which visual style card or reference site matches 'organic'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "refined",
+    "reason": "Subjective visual term without concrete references",
+    "question": "Which visual style card or reference site matches 'refined'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "rich",
+    "reason": "Subjective visual/colour term without concrete palette details",
+    "question": "Which visual style card or reference site matches 'rich'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "serious",
+    "reason": "Broad visual/tone direction without concrete references",
+    "question": "Which visual style card or reference site matches 'serious'?",
+    "priority": 2
+  },
+  {
+    "term": "sophisticated",
+    "reason": "Subjective style term without typography or palette details",
+    "question": "Which visual style card or reference site matches 'sophisticated'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "trustworthy",
+    "reason": "Subjective brand feel without concrete visual or trust-signal specs",
+    "question": "Which visual style card or reference site matches 'trustworthy'?",
+    "priority": 2
+  },
+  {
+    "term": "warm",
+    "reason": "Subjective colour/mood direction without a specific palette",
+    "question": "Which visual style card or reference site matches 'warm'?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "as soon as possible",
+    "reason": "No calendar date or turnaround time given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "next week",
+    "reason": "A relative date with no exact day",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "this week",
+    "reason": "Relative timeframe without an exact calendar date",
+    "question": "Which exact day and date this week is the deadline?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "quick",
+    "reason": "No date or duration given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "whenever",
+    "reason": "No deadline given",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "budget is tight",
+    "reason": "No budget cap given",
+    "question": "What is your maximum budget so we can scope the work to fit?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "tight budget",
+    "reason": "No numeric budget or range stated",
+    "question": "What is your exact budget or maximum spend?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "low budget",
+    "reason": "No budget figure given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "negotiable",
+    "reason": "Negotiable gives no starting number",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "etc.",
+    "reason": "Open-ended list leaves deliverables undefined",
+    "question": "Could you list the remaining items you meant by etc.?",
+    "priority": 2
+  },
+  {
+    "term": "tbd",
+    "reason": "Unresolved placeholder with no decision yet",
+    "question": "What is your decision on this TBD item, and by when will it be confirmed?",
+    "priority": 2
+  },
+  {
+    "term": "to be decided",
+    "reason": "Unresolved placeholder with no decision yet",
+    "question": "When will this item be decided?",
+    "priority": 2
+  },
+  {
+    "term": "something like",
+    "reason": "Loose reference without exact required features",
+    "question": "Which specific features or design elements from that reference do you need?",
+    "priority": 2
+  },
+  {
+    "term": "similar to",
+    "reason": "Loose reference without exact required features",
+    "question": "Which exact parts of that example should we match?",
+    "priority": 2
+  },
+  {
+    "term": "rough idea",
+    "reason": "Scope is still exploratory and undefined",
+    "question": "What are the concrete must-have deliverables for version 1?",
+    "priority": 2
+  },
+  {
+    "term": "high end",
+    "reason": "Subjective style term without palette or typography specifics",
+    "question": "Which visual style card matches the high-end look you want?",
+    "priority": 2,
+    "decisionId": "style_refs",
+    "hasStylePicker": true
+  },
+  {
+    "term": "in a few days",
+    "reason": "A few days is not a fixed number",
+    "question": "What is the deadline as a date?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "small budget",
+    "reason": "No budget figure given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "not too expensive",
+    "reason": "No upper limit given",
+    "question": "What is the budget?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "a few pages",
+    "reason": "A few is not a number",
+    "question": "How many pages do you need?",
+    "priority": 2
+  },
+  {
+    "term": "a few screens",
+    "reason": "A few is not a number",
+    "question": "How many screens do you need?",
+    "priority": 2
+  },
+  {
+    "term": "as discussed",
+    "reason": "Refers to an earlier conversation that is not written here",
+    "question": "Can you write down what was agreed?",
+    "priority": 2
+  },
+  {
+    "term": "baad me",
+    "reason": "Handover is postponed with no date",
+    "question": "Yeh content ya assets exact kis date tak mil jayenge?",
+    "priority": 3
+  },
+  {
+    "term": "minor changes",
+    "reason": "Minor is subjective and no limit was given",
+    "question": "How many rounds of changes are included?",
+    "priority": 3
+  }
 ]
