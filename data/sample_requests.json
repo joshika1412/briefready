@@ -1,0 +1,26 @@
+[
+  {
+    "id": "demo_bakery_site",
+    "label": "Bakery Website (Style + Missing)",
+    "projectTypeHint": "website",
+    "text": "Hi! We need a modern, clean website for our Pune bakery. We want people to browse our cakes, place orders online, and see our shop location. Please make it look premium and finish it ASAP. Budget is flexible."
+  },
+  {
+    "id": "demo_hinglish_whatsapp",
+    "label": "Hinglish WhatsApp Brief",
+    "projectTypeHint": "website",
+    "text": "Bhai ek simple sa portfolio website banana hai photography business ke liye. Gallery page aur contact form chahiye, thoda achha aur attractive look dena. Agle hafte tak ready ho jayega kya? Price reasonable rakhna."
+  },
+  {
+    "id": "demo_content_blog",
+    "label": "Content Brief (Partial Info)",
+    "projectTypeHint": "content",
+    "text": "We need 6 SEO blog posts (1,000 words each) on personal finance for Indian college students, delivered in Google Docs by 30 Jan 2027. Please keep the tone clear and let us know a reasonable price."
+  },
+  {
+    "id": "demo_mobile_app",
+    "label": "Mobile App (Scope + Dates)",
+    "projectTypeHint": "app",
+    "text": "Build an Android attendance tracker app for 200 college students with CSV export and Google login. We want to launch by 15 Feb 2027. Budget is tight."
+  }
+]
