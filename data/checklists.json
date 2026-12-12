@@ -2,74 +2,341 @@
   {
     "projectType": "website",
     "decisions": [
-      {"id": "deadline", "name": "Target deadline", "question": "What is the deadline as a date?", "priority": 1, "weight": 3},
-      {"id": "budget", "name": "Budget", "question": "What is the budget?", "priority": 1, "weight": 3},
-      {"id": "pages", "name": "Number of pages", "question": "How many pages do you need?", "priority": 2, "weight": 3},
-      {"id": "features", "name": "Core interactive features", "question": "Which interactive features (forms, payments, login, booking) are needed?", "priority": 2, "weight": 3},
-      {"id": "payment_methods", "name": "Payment methods", "question": "Which payment methods must ordering or checkout support?", "priority": 2, "weight": 2},
-      {"id": "content_owner", "name": "Content and media ownership", "question": "Who is providing the text, photos and logo, and by when?", "priority": 2, "weight": 2},
-      {"id": "style_refs", "name": "Visual style and references", "question": "Can you share two or three websites whose style you like?", "priority": 2, "weight": 2},
-      {"id": "domain_hosting", "name": "Domain and hosting", "question": "Do you already have a domain and hosting?", "priority": 3, "weight": 2},
-      {"id": "revisions", "name": "Revision rounds", "question": "How many rounds of changes are included?", "priority": 3, "weight": 1},
-      {"id": "definition_of_done", "name": "What counts as finished", "question": "What must be ready for you to call the site finished?", "priority": 3, "weight": 2}
+      {
+        "id": "deadline",
+        "name": "Target deadline",
+        "question": "What is the deadline as a date?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "budget",
+        "name": "Budget",
+        "question": "What is the budget?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "pages",
+        "name": "Number of pages",
+        "question": "How many pages do you need?",
+        "priority": 2,
+        "weight": 3
+      },
+      {
+        "id": "features",
+        "name": "Core interactive features",
+        "question": "Which interactive features (forms, payments, login, booking) are needed?",
+        "priority": 2,
+        "weight": 3
+      },
+      {
+        "id": "payment_methods",
+        "name": "Payment methods",
+        "question": "Which payment methods must ordering or checkout support?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "content_owner",
+        "name": "Content and media ownership",
+        "question": "Who is providing the text, photos, and logo, and by when?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "style_refs",
+        "name": "Visual style and references",
+        "question": "Can you share two or three websites whose style you like?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "domain_hosting",
+        "name": "Domain and hosting",
+        "question": "Do you already have a domain and hosting?",
+        "priority": 3,
+        "weight": 2
+      },
+      {
+        "id": "revisions",
+        "name": "Revision rounds",
+        "question": "How many rounds of changes are included?",
+        "priority": 3,
+        "weight": 1
+      },
+      {
+        "id": "definition_of_done",
+        "name": "What counts as finished",
+        "question": "What must be ready for you to call the site finished?",
+        "priority": 3,
+        "weight": 1
+      }
     ]
   },
   {
     "projectType": "app",
     "decisions": [
-      {"id": "deadline", "name": "Target deadline", "question": "What is the deadline as a date?", "priority": 1, "weight": 3},
-      {"id": "budget", "name": "Budget", "question": "What is the budget?", "priority": 1, "weight": 3},
-      {"id": "platforms", "name": "Target platforms", "question": "Which platforms must it run on (Web, Android, iOS)?", "priority": 1, "weight": 3},
-      {"id": "core_flows", "name": "Core user flows and screens", "question": "What are the main screens and user flows required in the first version?", "priority": 1, "weight": 3},
-      {"id": "login", "name": "User accounts and login", "question": "Do users need accounts and a login?", "priority": 2, "weight": 2},
-      {"id": "backend_admin", "name": "Database and admin panel", "question": "Does the app need a database or an admin panel?", "priority": 2, "weight": 2},
-      {"id": "integrations", "name": "Third-party integrations", "question": "Which external APIs or payment gateways must it connect to?", "priority": 2, "weight": 2},
-      {"id": "ui_designs", "name": "UI designs or wireframes", "question": "Are the UI designs ready, or do we need to design the screens?", "priority": 2, "weight": 2},
-      {"id": "deployment", "name": "Store or cloud deployment", "question": "Where will the app be published (Play Store, App Store or web)?", "priority": 3, "weight": 2},
-      {"id": "revisions", "name": "Revision rounds", "question": "How many feedback and revision rounds are included?", "priority": 3, "weight": 1},
-      {"id": "definition_of_done", "name": "What counts as finished", "question": "What must be working for final sign-off?", "priority": 3, "weight": 2}
+      {
+        "id": "deadline",
+        "name": "Target deadline",
+        "question": "What is the target launch date?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "budget",
+        "name": "Budget",
+        "question": "What is the budget for this app?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "platforms",
+        "name": "Target platforms",
+        "question": "Which platforms must it run on (Web, Android, iOS)?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "core_flows",
+        "name": "Core user flows and screens",
+        "question": "What are the main screens and user flows required in v1?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "auth_backend",
+        "name": "Login and backend data",
+        "question": "Does the app need user accounts/login, a database, or an admin panel?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "integrations",
+        "name": "Third-party integrations",
+        "question": "Which external APIs or payment gateways must it connect to?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "ui_designs",
+        "name": "UI designs or wireframes",
+        "question": "Are Figma/UI designs ready, or do we need to design the screens?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "deployment",
+        "name": "Store or cloud deployment",
+        "question": "Where will the app be published (Play Store, App Store, or web)?",
+        "priority": 3,
+        "weight": 2
+      },
+      {
+        "id": "revisions",
+        "name": "Testing and revision rounds",
+        "question": "How many feedback and revision cycles should be included?",
+        "priority": 3,
+        "weight": 1
+      },
+      {
+        "id": "definition_of_done",
+        "name": "What counts as finished",
+        "question": "What must be working for final sign-off?",
+        "priority": 3,
+        "weight": 1
+      }
     ]
   },
   {
     "projectType": "design",
     "decisions": [
-      {"id": "deadline", "name": "Target deadline", "question": "What is the deadline as a date?", "priority": 1, "weight": 3},
-      {"id": "budget", "name": "Budget", "question": "What is the budget?", "priority": 1, "weight": 3},
-      {"id": "deliverables_count", "name": "Exact deliverables and count", "question": "Which exact assets and how many screens or slides do you need?", "priority": 1, "weight": 3},
-      {"id": "brand_assets", "name": "Brand guidelines and assets", "question": "Do you have existing brand colours, fonts and logos?", "priority": 2, "weight": 2},
-      {"id": "references", "name": "Visual references", "question": "Can you share two or three design references you like?", "priority": 2, "weight": 2},
-      {"id": "file_formats", "name": "Source and export formats", "question": "Which source and export formats do you need (for example Figma, SVG, PDF)?", "priority": 2, "weight": 2},
-      {"id": "copy_owner", "name": "Text and image ownership", "question": "Who is supplying the final text and images for the designs?", "priority": 3, "weight": 2},
-      {"id": "revisions", "name": "Revision rounds", "question": "How many revision rounds are included?", "priority": 3, "weight": 1},
-      {"id": "definition_of_done", "name": "What counts as finished", "question": "What counts as final approval for handover?", "priority": 3, "weight": 2}
+      {
+        "id": "deadline",
+        "name": "Target deadline",
+        "question": "By what exact date do you need the final designs?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "budget",
+        "name": "Budget",
+        "question": "What is your budget for this design work?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "deliverables_count",
+        "name": "Exact deliverables and count",
+        "question": "Which exact assets and how many screens or slides do you need?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "brand_assets",
+        "name": "Brand guidelines and assets",
+        "question": "Do you have existing brand colors, fonts, and logos?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "references",
+        "name": "Visual references",
+        "question": "Can you share two or three design references you like?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "file_formats",
+        "name": "Source and export formats",
+        "question": "Which source and export formats do you need (e.g., Figma, SVG, PDF)?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "copy_owner",
+        "name": "Text and image ownership",
+        "question": "Who is supplying the final text and images for the designs?",
+        "priority": 3,
+        "weight": 2
+      },
+      {
+        "id": "revisions",
+        "name": "Revision rounds",
+        "question": "How many revision rounds are included?",
+        "priority": 3,
+        "weight": 1
+      },
+      {
+        "id": "definition_of_done",
+        "name": "What counts as finished",
+        "question": "What counts as final approval for handover?",
+        "priority": 3,
+        "weight": 1
+      }
     ]
   },
   {
     "projectType": "content",
     "decisions": [
-      {"id": "deadline", "name": "Target deadline", "question": "What is the deadline as a date?", "priority": 1, "weight": 3},
-      {"id": "budget", "name": "Budget", "question": "What is the budget?", "priority": 1, "weight": 3},
-      {"id": "format_count", "name": "Format and quantity", "question": "What exact content pieces and how many items do you need?", "priority": 1, "weight": 3},
-      {"id": "length", "name": "Word count or length", "question": "What is the target word count or duration per piece?", "priority": 2, "weight": 2},
-      {"id": "audience_tone", "name": "Target audience and tone", "question": "Who is the target audience and what tone should we use?", "priority": 2, "weight": 2},
-      {"id": "samples", "name": "Sample pieces to match", "question": "Can you share one or two sample pieces whose style you like?", "priority": 2, "weight": 2},
-      {"id": "keywords_outline", "name": "Keywords or outline", "question": "Do you have target keywords or an outline for the content?", "priority": 3, "weight": 1},
-      {"id": "delivery_format", "name": "Delivery format", "question": "In what format should the final content be delivered (Docs, Markdown, CMS)?", "priority": 3, "weight": 1},
-      {"id": "revisions", "name": "Revision rounds", "question": "How many rounds of edits are included?", "priority": 3, "weight": 1},
-      {"id": "definition_of_done", "name": "What counts as finished", "question": "What must be ready for you to call the content finished?", "priority": 3, "weight": 2}
+      {
+        "id": "deadline",
+        "name": "Target deadline",
+        "question": "When do you need the first draft and final version?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "budget",
+        "name": "Budget or rate",
+        "question": "What is your budget or per-piece rate?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "format_count",
+        "name": "Format and quantity",
+        "question": "What exact content pieces and how many items do you need?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "length",
+        "name": "Word count or length",
+        "question": "What is the target word count or duration per piece?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "audience_tone",
+        "name": "Target audience and tone",
+        "question": "Who is the target audience and what tone should we use?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "seo_refs",
+        "name": "Topics, keywords, or samples",
+        "question": "Do you have target keywords, an outline, or sample pieces to match?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "revisions",
+        "name": "Revision rounds",
+        "question": "How many rounds of edits are included?",
+        "priority": 3,
+        "weight": 1
+      },
+      {
+        "id": "definition_of_done",
+        "name": "What counts as finished",
+        "question": "In what format should final content be delivered (Docs, Markdown, CMS)?",
+        "priority": 3,
+        "weight": 1
+      }
     ]
   },
   {
     "projectType": "other",
     "decisions": [
-      {"id": "deadline", "name": "Target deadline", "question": "What is the deadline as a date?", "priority": 1, "weight": 3},
-      {"id": "budget", "name": "Budget", "question": "What is the budget?", "priority": 1, "weight": 3},
-      {"id": "deliverables", "name": "Exact deliverables", "question": "What exact outputs or files do you expect at the end?", "priority": 1, "weight": 3},
-      {"id": "inputs_owner", "name": "Required inputs and access", "question": "What files, data or access will you provide, and by when?", "priority": 2, "weight": 2},
-      {"id": "constraints", "name": "Key constraints or tools", "question": "Are there specific tools, formats or rules we must follow?", "priority": 2, "weight": 2},
-      {"id": "references", "name": "Examples or references", "question": "Can you share one or two examples of what a good result looks like?", "priority": 2, "weight": 2},
-      {"id": "revisions", "name": "Revision rounds", "question": "How many rounds of changes are included?", "priority": 3, "weight": 1},
-      {"id": "definition_of_done", "name": "What counts as finished", "question": "What must be ready for you to call the project finished?", "priority": 3, "weight": 2}
+      {
+        "id": "deadline",
+        "name": "Target deadline",
+        "question": "What is the exact deadline as a date?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "budget",
+        "name": "Budget",
+        "question": "What is your budget range?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "deliverables",
+        "name": "Exact deliverables",
+        "question": "What exact outputs or files do you expect at the end?",
+        "priority": 1,
+        "weight": 3
+      },
+      {
+        "id": "inputs_owner",
+        "name": "Required inputs and access",
+        "question": "What files, data, or access will you provide, and by when?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "constraints",
+        "name": "Key constraints or tools",
+        "question": "Are there specific tools, formats, or rules we must follow?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "references",
+        "name": "Examples or references",
+        "question": "Can you share 1–2 examples of what a good result looks like?",
+        "priority": 2,
+        "weight": 2
+      },
+      {
+        "id": "revisions",
+        "name": "Revision rounds",
+        "question": "How many rounds of changes are included?",
+        "priority": 3,
+        "weight": 1
+      },
+      {
+        "id": "definition_of_done",
+        "name": "What counts as finished",
+        "question": "What must be ready for you to call the project finished?",
+        "priority": 3,
+        "weight": 1
+      }
     ]
   }
 ]
