@@ -64,7 +64,7 @@ def _add_question(point, decisions):
         point["priority"] = 3
 
 
-def review(text, project_type=None):
+def review(text, project_type=None, use_ai=True):
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Empty request")
 
@@ -78,11 +78,14 @@ def review(text, project_type=None):
     ai_error = None
     ai_points = []
     try:
+        if not use_ai:
+            raise RuntimeError("AI step skipped on purpose")
         ai_points = extract.extract_points(text, project_type)
     except Exception as error:
         mode = "rules-only"
-        ai_error = f"{type(error).__name__}: {str(error)[:150]}"
-        print(f"[AI FALLBACK] {ai_error}")
+        if use_ai:
+            ai_error = f"{type(error).__name__}: {str(error)[:150]}"
+            print(f"[AI FALLBACK] {ai_error}")
 
     confirmed = [p for p in ai_points if p["label"] == "Confirmed"]
     extra_unclear = [
