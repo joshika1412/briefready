@@ -1,0 +1,278 @@
+{
+  "version": "1.0",
+  "description": "Visual style library for BriefReady visual requirement selection. Previews are rendered directly from CSS colour swatches and typography rules so no external image licences are required.",
+  "styles": [
+    {
+      "id": "clean-minimal",
+      "name": "Clean Minimal",
+      "tier": "core",
+      "feel": "Lots of white space, crisp hierarchy, one focused accent colour",
+      "palette": {
+        "background": "#FFFFFF",
+        "surface": "#F8FAFC",
+        "primary": "#0F172A",
+        "accent": "#2563EB",
+        "text": "#1E293B"
+      },
+      "fonts": {
+        "heading": "Inter",
+        "body": "Inter",
+        "cssStack": "'Inter', system-ui, -apple-system, sans-serif"
+      },
+      "layoutNotes": "Generous whitespace (24-48px section padding), single-column or 2-column grid, thin 1px borders, subtle 8px radius, zero decorative clutter.",
+      "bestFor": [
+        "Portfolios",
+        "SaaS landing pages",
+        "Service businesses"
+      ],
+      "matchingTerms": [
+        "clean",
+        "minimal",
+        "minimalist",
+        "simple",
+        "simple sa",
+        "neat",
+        "basic"
+      ],
+      "briefStatement": "Clean Minimal — white background (#FFFFFF), dark slate text (#1E293B), single blue accent (#2563EB), Inter typography, and generous whitespace (chosen by the client)."
+    },
+    {
+      "id": "modern-bold",
+      "name": "Modern Bold",
+      "tier": "core",
+      "feel": "Strong contrast, large geometric type, sharp visual punch",
+      "palette": {
+        "background": "#0B0F19",
+        "surface": "#151C2C",
+        "primary": "#F8FAFC",
+        "accent": "#06B6D4",
+        "text": "#E2E8F0"
+      },
+      "fonts": {
+        "heading": "Space Grotesk",
+        "body": "DM Sans",
+        "cssStack": "'Space Grotesk', 'DM Sans', system-ui, sans-serif"
+      },
+      "layoutNotes": "Oversized display headings, asymmetric bento grid cards, high-contrast dark surfaces with bright cyan call-to-action buttons, crisp 12px corners.",
+      "bestFor": [
+        "Tech startups",
+        "AI tools",
+        "Developer products"
+      ],
+      "matchingTerms": [
+        "modern",
+        "sleek",
+        "stylish",
+        "bold",
+        "trendy",
+        "fresh",
+        "cutting edge"
+      ],
+      "briefStatement": "Modern Bold — dark navy canvas (#0B0F19), high-contrast light type (#F8FAFC), bright cyan accent (#06B6D4), Space Grotesk + DM Sans typography, and bold bento grid layout (chosen by the client)."
+    },
+    {
+      "id": "professional-corporate",
+      "name": "Professional Corporate",
+      "tier": "core",
+      "feel": "Calm blues and greys, structured grid, trustworthy and clear",
+      "palette": {
+        "background": "#F9FAFB",
+        "surface": "#FFFFFF",
+        "primary": "#1E3A5F",
+        "accent": "#0D9488",
+        "text": "#1F2937"
+      },
+      "fonts": {
+        "heading": "Plus Jakarta Sans",
+        "body": "Source Sans 3",
+        "cssStack": "'Plus Jakarta Sans', 'Source Sans 3', system-ui, sans-serif"
+      },
+      "layoutNotes": "Balanced 12-column grid, clear top navigation, structured KPI or trust-badge bands, understated shadows, conservative 6px button radius.",
+      "bestFor": [
+        "B2B websites",
+        "Consulting and finance",
+        "Healthcare and education"
+      ],
+      "matchingTerms": [
+        "professional",
+        "high quality",
+        "corporate",
+        "formal",
+        "trustworthy",
+        "serious",
+        "good quality",
+        "high-quality"
+      ],
+      "briefStatement": "Professional Corporate — soft grey canvas (#F9FAFB), deep navy primary (#1E3A5F), teal accent (#0D9488), Plus Jakarta Sans + Source Sans 3 typography, and structured 12-column grid (chosen by the client)."
+    },
+    {
+      "id": "premium-luxe",
+      "name": "Premium Luxe",
+      "tier": "core",
+      "feel": "Dark charcoal background, muted gold accent, editorial serif headings",
+      "palette": {
+        "background": "#121212",
+        "surface": "#1C1B1A",
+        "primary": "#F5F0E6",
+        "accent": "#C9A24B",
+        "text": "#E5DFD3"
+      },
+      "fonts": {
+        "heading": "Playfair Display",
+        "body": "Lato",
+        "cssStack": "'Playfair Display', 'Lato', Georgia, serif"
+      },
+      "layoutNotes": "Full-bleed dark hero sections, wide letter-spaced uppercase labels, hairline gold dividers, sharp 2-4px corners, slow-paced spacious scrolling.",
+      "bestFor": [
+        "Boutique e-commerce",
+        "Hospitality and dining",
+        "Luxury brands"
+      ],
+      "matchingTerms": [
+        "premium",
+        "luxury",
+        "classy",
+        "high-end",
+        "rich",
+        "elegant"
+      ],
+      "briefStatement": "Premium Luxe — charcoal background (#121212), ivory text (#F5F0E6), muted gold accent (#C9A24B), Playfair Display serif headings with Lato body, and spacious full-bleed layout (chosen by the client)."
+    },
+    {
+      "id": "warm-friendly",
+      "name": "Warm Friendly",
+      "tier": "core",
+      "feel": "Soft cream tones, rounded shapes, approachable and human",
+      "palette": {
+        "background": "#FFFBF5",
+        "surface": "#FFF3E4",
+        "primary": "#3D2C2E",
+        "accent": "#E07A5F",
+        "text": "#4A3B3C"
+      },
+      "fonts": {
+        "heading": "Nunito",
+        "body": "Open Sans",
+        "cssStack": "'Nunito', 'Open Sans', system-ui, sans-serif"
+      },
+      "layoutNotes": "Soft pill buttons (999px radius), 16px rounded cards, gentle warm elevation, friendly microcopy, comfortable single- and two-column rhythm.",
+      "bestFor": [
+        "Local cafes and bakeries",
+        "Community platforms",
+        "Personal coaching and courses"
+      ],
+      "matchingTerms": [
+        "nice",
+        "attractive",
+        "achha",
+        "achha sa",
+        "friendly",
+        "warm",
+        "good looking",
+        "accha",
+        "acha"
+      ],
+      "briefStatement": "Warm Friendly — warm cream canvas (#FFFBF5), espresso text (#3D2C2E), terracotta accent (#E07A5F), Nunito + Open Sans typography, and soft rounded cards (chosen by the client)."
+    },
+    {
+      "id": "playful-bright",
+      "name": "Playful Bright",
+      "tier": "stretch",
+      "feel": "Saturated colours, energetic contrast, illustrative and lively feel",
+      "palette": {
+        "background": "#FFFDF7",
+        "surface": "#FEF3C7",
+        "primary": "#1E1B4B",
+        "accent": "#EC4899",
+        "text": "#1E1B4B"
+      },
+      "fonts": {
+        "heading": "Fredoka",
+        "body": "Quicksand",
+        "cssStack": "'Fredoka', 'Quicksand', system-ui, sans-serif"
+      },
+      "layoutNotes": "Bold colour blocks, chunky 2px dark outlines with offset drop shadows, badge stickers, vibrant multi-column feature cards, playful 16-20px rounding.",
+      "bestFor": [
+        "Youth and student brands",
+        "Consumer apps",
+        "Events and creative studios"
+      ],
+      "matchingTerms": [
+        "attractive",
+        "nice",
+        "fun",
+        "vibrant",
+        "creative",
+        "mast",
+        "eye-catching"
+      ],
+      "briefStatement": "Playful Bright — sunlit cream background (#FFFDF7), deep indigo ink (#1E1B4B), bright pink accent (#EC4899), Fredoka + Quicksand typography, and bold outlined cards (chosen by the client)."
+    },
+    {
+      "id": "earthy-natural",
+      "name": "Earthy Natural",
+      "tier": "stretch",
+      "feel": "Muted sage greens and warm stone neutrals, calm and organic",
+      "palette": {
+        "background": "#F6F5F0",
+        "surface": "#E9E7DE",
+        "primary": "#2F3E34",
+        "accent": "#6B8E6E",
+        "text": "#333D35"
+      },
+      "fonts": {
+        "heading": "Fraunces",
+        "body": "Work Sans",
+        "cssStack": "'Fraunces', 'Work Sans', Georgia, serif"
+      },
+      "layoutNotes": "Organic spacing, muted tonal contrast instead of harsh borders, tactile stone-coloured cards, relaxed 12px corners, editorial photo framing.",
+      "bestFor": [
+        "Wellness and skincare",
+        "Sustainable D2C products",
+        "Organic food brands"
+      ],
+      "matchingTerms": [
+        "clean",
+        "nice",
+        "natural",
+        "organic",
+        "calm",
+        "aesthetic"
+      ],
+      "briefStatement": "Earthy Natural — warm stone background (#F6F5F0), forest text (#2F3E34), sage green accent (#6B8E6E), Fraunces + Work Sans typography, and calm tonal cards (chosen by the client)."
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "tier": "stretch",
+      "feel": "Crisp serif headlines, magazine-style grid, refined publication feel",
+      "palette": {
+        "background": "#FAF9F6",
+        "surface": "#FFFFFF",
+        "primary": "#111111",
+        "accent": "#991B1B",
+        "text": "#222222"
+      },
+      "fonts": {
+        "heading": "Newsreader",
+        "body": "Source Serif 4",
+        "cssStack": "'Newsreader', 'Source Serif 4', Georgia, serif"
+      },
+      "layoutNotes": "Classic multi-column editorial grid, thin horizontal rules, pull-quotes and eyebrow labels, sharp 0-2px corners, typography-led hierarchy.",
+      "bestFor": [
+        "Blogs and publications",
+        "Architecture and design portfolios",
+        "Cultural and research organisations"
+      ],
+      "matchingTerms": [
+        "premium",
+        "professional",
+        "editorial",
+        "classic",
+        "refined",
+        "sophisticated"
+      ],
+      "briefStatement": "Editorial — off-white paper canvas (#FAF9F6), near-black ink (#111111), deep crimson accent (#991B1B), Newsreader + Source Serif 4 typography, and magazine-style grid (chosen by the client)."
+    }
+  ]
+}
