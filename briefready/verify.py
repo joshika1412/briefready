@@ -15,6 +15,25 @@ def _char_pattern(ch):
 
 
 
+# Characters that belong inside a word: letters, digits, underscore, combining
+# marks (for example Hindi vowel signs) and zero-width joiners. Without the
+# marks, a quote could stop in the middle of a Hindi word and still verify.
+_MARKS = "".join(
+    chr(c) for c in range(0x0300, 0x2000)
+    if unicodedata.category(chr(c)).startswith("M")
+)
+_WORD = "[\\w" + re.escape(_MARKS) + "\u200c\u200d]"
+
+
+def _is_word_char(ch):
+    return (
+        ch.isalnum()
+        or ch == "_"
+        or unicodedata.category(ch).startswith("M")
+        or ch in "\u200c\u200d"
+    )
+
+
 def find_quote(text, quote):
     """Return (start, end) of an exact quote inside the request, or None.
 
@@ -36,11 +55,11 @@ def find_quote(text, quote):
     )
 
     # Prevent partial-word matches.
-    if quote[0].isalnum() or quote[0] == "_":
-        pattern = r"(?<!\w)" + pattern
+    if _is_word_char(quote[0]):
+        pattern = f"(?<!{_WORD})" + pattern
 
-    if quote[-1].isalnum() or quote[-1] == "_":
-        pattern += r"(?!\w)"
+    if _is_word_char(quote[-1]):
+        pattern += f"(?!{_WORD})"
 
     match = re.search(pattern, text, re.IGNORECASE)
 
