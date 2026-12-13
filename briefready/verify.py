@@ -70,6 +70,35 @@ def find_quote(text, quote):
 
 
 
+# A client can ask for something that rules out other requests, for example
+# "zero backend" together with chat, payments or analytics. The AI sometimes
+# marks such an exclusion as Confirmed. Code catches this known pattern.
+_NO_BACKEND = re.compile(
+    r"\b(?:zero|no|without|bina)\s+(?:a\s+)?(?:back[\s-]?end|server|database|db)\b",
+    re.IGNORECASE,
+)
+_NEEDS_BACKEND = re.compile(
+    r"\b(?:chat|payments?|login|log in|sign[\s-]?in|sign[\s-]?up|accounts?|admin|"
+    r"analytics|dashboard|database|real[\s-]?time|bookings?|orders?|checkout|"
+    r"recommendations?|notifications?|uploads?)\b",
+    re.IGNORECASE,
+)
+
+
+def _flag_backend_conflict(text, point, valid_decision_ids):
+    if point["label"] != "Confirmed" or not _NO_BACKEND.search(point["quote"]):
+        return
+    others = text[:point["start"]] + " " + text[point["end"]:]
+    if not _NEEDS_BACKEND.search(others):
+        return
+    point["label"] = "Unclear"
+    point["reason"] = "Conflicts with other requests that need a backend"
+    for decision_id in ("auth_backend", "backend_admin"):
+        if decision_id in valid_decision_ids:
+            point["decisionId"] = decision_id
+            break
+
+
 def verify_points(text, data, valid_decision_ids):
     """Check the AI output. Returns (good_points, error_messages)."""
     good, errors = [], []
@@ -110,4 +139,6 @@ def verify_points(text, data, valid_decision_ids):
             "priority": None,
             "decisionId": decision_id,
         })
+    for point in good:
+        _flag_backend_conflict(text, point, valid_decision_ids)
     return good, errors
