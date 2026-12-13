@@ -43,7 +43,7 @@ HOW_TO = (
     '<div class="br-card"><h4>How to use BriefReady</h4><div class="br-steps">'
     '<div class="br-step"><b>1. Paste</b>Paste the message your client sent you.</div>'
     '<div class="br-step"><b>2. Review</b>Press <i>Review request</i> and wait a few seconds.</div>'
-    '<div class="br-step"><b>3. Check and copy</b>Read the points, pick a style if asked, '
+    '<div class="br-step"><b>3. Check and copy</b>Read the points, pick a style card if one appears, '
     "then copy the brief or the questions to send.</div></div>"
     '<div class="br-note">'
     + chip("Confirmed", "Confirmed: the client clearly said it")
@@ -102,8 +102,10 @@ def pick_style(item_id, style_id):
     fill_boxes(new)
 
 
-def skip_style(item_id):
-    new = style_picker.skip_style(st.session_state["result"], item_id)
+def skip_styles(item_ids):
+    new = st.session_state["result"]
+    for item_id in item_ids:
+        new = style_picker.skip_style(new, item_id)
     st.session_state["result"] = new
 
 
@@ -213,39 +215,65 @@ if result:
     if pending:
         st.divider()
         st.subheader("Pick a visual style")
-        st.caption(
-            "The client used a vague style word. Pick the card that looks closest. "
-            "A pick goes into the brief as “chosen by the client”. Skip it to leave "
-            "the style as To be confirmed."
+        business = style_picker.detect_business(text)
+        words = ", ".join(f"“{i['quote']}”" for i in pending)
+        st.markdown(
+            f"The client used vague style words: **{words}**. "
+            "Instead of guessing, let the client pick a look."
         )
-        for item in pending:
-            with st.container(border=True):
-                st.markdown(f"Client wrote: **“{item['quote']}”**")
-                match, rest = style_picker.suggest(item, all_styles)
+        st.caption(
+            "How it works: each card is a small website preview in one style "
+            "(colours, fonts and layout feel). Show the cards to the client and press "
+            "Choose on the one they like. The brief then states that style as "
+            "“chosen by the client”. These are style previews, not finished designs. "
+            "Press Skip to leave the style as To be confirmed."
+        )
+        st.caption(f"Previews shown for: {business['label']}")
+        st.markdown(style_picker.font_import_css(all_styles), unsafe_allow_html=True)
+        first = pending[0]
+        match, rest = style_picker.rank(pending, all_styles)
 
-                def card_row(group, prefix):
-                    for start in range(0, len(group), 3):
-                        cols = st.columns(3)
-                        for col, style in zip(cols, group[start:start + 3]):
-                            with col:
-                                st.markdown(style_picker.swatch_html(style), unsafe_allow_html=True)
-                                st.markdown(f"**{style['name']}**")
-                                st.caption(style.get("feel", ""))
-                                st.button(
-                                    "Choose this", key=f"pick_{item['id']}_{style['id']}",
-                                    on_click=pick_style, args=(item["id"], style["id"]),
-                                )
+        def card_row(group):
+            for start in range(0, len(group), 3):
+                cols = st.columns(3)
+                for col, style in zip(cols, group[start:start + 3]):
+                    with col:
+                        image = style_picker.preview_path(style, business)
+                        if image:
+                            st.image(str(image), use_container_width=True)
+                        else:
+                            st.markdown(
+                                style_picker.mockup_html(style, business),
+                                unsafe_allow_html=True,
+                            )
+                        st.markdown(f"**{style['name']}**")
+                        st.caption(style.get("feel", ""))
+                        st.button(
+                            "Choose this", key=f"pick_{first['id']}_{style['id']}",
+                            on_click=pick_style, args=(first["id"], style["id"]),
+                        )
 
-                if match:
-                    st.caption("Closest matches")
-                    card_row(match, "match")
-                if rest:
-                    with st.expander("More styles" if match else "Styles", expanded=not match):
-                        card_row(rest, "rest")
-                st.button(
-                    "Skip, decide later", key=f"skip_{item['id']}",
-                    on_click=skip_style, args=(item["id"],),
-                )
+        ranked = match + rest
+        imaged = [s for s in ranked if style_picker.preview_path(s, business)]
+        if imaged:
+            others = [s for s in ranked if s not in imaged]
+            st.markdown(f"**Example websites for a {business['label'].lower()}**")
+            st.caption("AI-generated example images, made in advance.")
+            card_row(imaged)
+            if others:
+                with st.expander("More styles", expanded=False):
+                    card_row(others)
+        else:
+            if match:
+                st.markdown("**Closest to what the client wrote**")
+                card_row(match)
+            if rest:
+                with st.expander("More styles" if match else "Styles", expanded=not match):
+                    card_row(rest)
+        st.button(
+            "Skip, decide later", key="skip_styles",
+            on_click=skip_styles, args=([i["id"] for i in pending],),
+        )
 
     st.divider()
 

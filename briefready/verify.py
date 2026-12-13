@@ -15,6 +15,25 @@ def _char_pattern(ch):
 
 
 
+# Characters that belong inside a word: letters, digits, underscore, combining
+# marks (for example Hindi vowel signs) and zero-width joiners. Without the
+# marks, a quote could stop in the middle of a Hindi word and still verify.
+_MARKS = "".join(
+    chr(c) for c in range(0x0300, 0x2000)
+    if unicodedata.category(chr(c)).startswith("M")
+)
+_WORD = "[\\w" + re.escape(_MARKS) + "\u200c\u200d]"
+
+
+def _is_word_char(ch):
+    return (
+        ch.isalnum()
+        or ch == "_"
+        or unicodedata.category(ch).startswith("M")
+        or ch in "\u200c\u200d"
+    )
+
+
 def find_quote(text, quote):
     """Return (start, end) of an exact quote inside the request, or None.
 
@@ -36,11 +55,11 @@ def find_quote(text, quote):
     )
 
     # Prevent partial-word matches.
-    if quote[0].isalnum() or quote[0] == "_":
-        pattern = r"(?<!\w)" + pattern
+    if _is_word_char(quote[0]):
+        pattern = f"(?<!{_WORD})" + pattern
 
-    if quote[-1].isalnum() or quote[-1] == "_":
-        pattern += r"(?!\w)"
+    if _is_word_char(quote[-1]):
+        pattern += f"(?!{_WORD})"
 
     match = re.search(pattern, text, re.IGNORECASE)
 
@@ -49,6 +68,35 @@ def find_quote(text, quote):
 
     return match.start(), match.end()
 
+
+
+# A client can ask for something that rules out other requests, for example
+# "zero backend" together with chat, payments or analytics. The AI sometimes
+# marks such an exclusion as Confirmed. Code catches this known pattern.
+_NO_BACKEND = re.compile(
+    r"\b(?:zero|no|without|bina)\s+(?:a\s+)?(?:back[\s-]?end|server|database|db)\b",
+    re.IGNORECASE,
+)
+_NEEDS_BACKEND = re.compile(
+    r"\b(?:chat|payments?|login|log in|sign[\s-]?in|sign[\s-]?up|accounts?|admin|"
+    r"analytics|dashboard|database|real[\s-]?time|bookings?|orders?|checkout|"
+    r"recommendations?|notifications?|uploads?)\b",
+    re.IGNORECASE,
+)
+
+
+def _flag_backend_conflict(text, point, valid_decision_ids):
+    if point["label"] != "Confirmed" or not _NO_BACKEND.search(point["quote"]):
+        return
+    others = text[:point["start"]] + " " + text[point["end"]:]
+    if not _NEEDS_BACKEND.search(others):
+        return
+    point["label"] = "Unclear"
+    point["reason"] = "Conflicts with other requests that need a backend"
+    for decision_id in ("auth_backend", "backend_admin"):
+        if decision_id in valid_decision_ids:
+            point["decisionId"] = decision_id
+            break
 
 
 def verify_points(text, data, valid_decision_ids):
@@ -91,4 +139,6 @@ def verify_points(text, data, valid_decision_ids):
             "priority": None,
             "decisionId": decision_id,
         })
+    for point in good:
+        _flag_backend_conflict(text, point, valid_decision_ids)
     return good, errors

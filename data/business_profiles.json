@@ -1,0 +1,596 @@
+{
+  "version": "1.0",
+  "description": "Business types used for style previews. Add a type by copying one entry: keywords decide when it matches, icons come from the list in briefready/styles.py.",
+  "profiles": [
+    {
+      "id": "bakery",
+      "label": "Bakery / sweets shop",
+      "keywords": [
+        "bakery",
+        "bakeries",
+        "cake",
+        "pastry",
+        "pastries",
+        "patisserie",
+        "dessert",
+        "sweets",
+        "sweet shop",
+        "mithai",
+        "cookie",
+        "cupcake",
+        "bread",
+        "confection",
+        "मिठाई"
+      ],
+      "brand": "Sweet Crumbs",
+      "headline": "Bite into happiness.",
+      "tagline": "Handcrafted cakes, baked fresh every morning.",
+      "cta": "Order now",
+      "nav": [
+        "Home",
+        "Menu",
+        "Cakes",
+        "Order",
+        "Contact"
+      ],
+      "sectionTitle": "Handcrafted cakes",
+      "heroIcon": "cake",
+      "items": [
+        {
+          "name": "Strawberry Cake",
+          "price": "₹899",
+          "icon": "cake"
+        },
+        {
+          "name": "Cupcake Box",
+          "price": "₹349",
+          "icon": "cupcake"
+        },
+        {
+          "name": "Macaron Set",
+          "price": "₹499",
+          "icon": "macaron"
+        }
+      ]
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurant / cafe",
+      "keywords": [
+        "restaurant",
+        "cafe",
+        "café",
+        "dhaba",
+        "food",
+        "coffee",
+        "tiffin",
+        "catering",
+        "kitchen",
+        "bistro",
+        "diner",
+        "pizza",
+        "biryani",
+        "canteen"
+      ],
+      "brand": "Spice & Co.",
+      "headline": "Good food, made fresh.",
+      "tagline": "Seasonal dishes, cooked with care.",
+      "cta": "Reserve a table",
+      "nav": [
+        "Home",
+        "Menu",
+        "Reservations",
+        "Gallery",
+        "Contact"
+      ],
+      "sectionTitle": "Our favourites",
+      "heroIcon": "plate",
+      "items": [
+        {
+          "name": "Chef's Special",
+          "price": "₹349",
+          "icon": "plate"
+        },
+        {
+          "name": "Fresh Coffee",
+          "price": "₹129",
+          "icon": "coffee"
+        },
+        {
+          "name": "Dessert Platter",
+          "price": "₹249",
+          "icon": "cake"
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "label": "Clinic / healthcare",
+      "keywords": [
+        "clinic",
+        "dental",
+        "dentist",
+        "doctor",
+        "hospital",
+        "physio",
+        "medical",
+        "healthcare",
+        "therapist",
+        "pharmacy",
+        "patient"
+      ],
+      "brand": "CarePoint Clinic",
+      "headline": "Care you can trust.",
+      "tagline": "Book an appointment with our specialists.",
+      "cta": "Book appointment",
+      "nav": [
+        "Home",
+        "Services",
+        "Doctors",
+        "Appointments",
+        "Contact"
+      ],
+      "sectionTitle": "Our services",
+      "heroIcon": "cross",
+      "items": [
+        {
+          "name": "General Checkup",
+          "price": "Book now",
+          "icon": "cross"
+        },
+        {
+          "name": "Dental Care",
+          "price": "Book now",
+          "icon": "tooth"
+        },
+        {
+          "name": "Specialists",
+          "price": "Meet the team",
+          "icon": "cross"
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "label": "Gym / fitness",
+      "keywords": [
+        "gym",
+        "fitness",
+        "yoga",
+        "trainer",
+        "workout",
+        "crossfit",
+        "zumba",
+        "pilates",
+        "bodybuilding"
+      ],
+      "brand": "IronWorks Gym",
+      "headline": "Stronger every day.",
+      "tagline": "Train with coaches who push you further.",
+      "cta": "Join now",
+      "nav": [
+        "Home",
+        "Classes",
+        "Trainers",
+        "Plans",
+        "Contact"
+      ],
+      "sectionTitle": "Membership plans",
+      "heroIcon": "dumbbell",
+      "items": [
+        {
+          "name": "Personal Training",
+          "price": "₹2,999/mo",
+          "icon": "dumbbell"
+        },
+        {
+          "name": "Group Classes",
+          "price": "₹1,499/mo",
+          "icon": "star"
+        },
+        {
+          "name": "Yoga Studio",
+          "price": "₹1,299/mo",
+          "icon": "leaf"
+        }
+      ]
+    },
+    {
+      "id": "photography",
+      "label": "Photography",
+      "keywords": [
+        "photography",
+        "photographer",
+        "photo studio",
+        "videography",
+        "photoshoot",
+        "wedding photo"
+      ],
+      "brand": "Frame & Light",
+      "headline": "Moments, beautifully told.",
+      "tagline": "Photography for weddings, portraits and events.",
+      "cta": "View gallery",
+      "nav": [
+        "Home",
+        "Gallery",
+        "About",
+        "Pricing",
+        "Contact"
+      ],
+      "sectionTitle": "Featured work",
+      "heroIcon": "camera",
+      "items": [
+        {
+          "name": "Weddings",
+          "price": "From ₹25,000",
+          "icon": "frame"
+        },
+        {
+          "name": "Portraits",
+          "price": "From ₹4,000",
+          "icon": "camera"
+        },
+        {
+          "name": "Events",
+          "price": "From ₹12,000",
+          "icon": "frame"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture / interiors",
+      "keywords": [
+        "architecture",
+        "architect",
+        "interior",
+        "construction",
+        "landscape design"
+      ],
+      "brand": "Studio Form",
+      "headline": "Spaces that tell your story.",
+      "tagline": "Residential and commercial design, start to finish.",
+      "cta": "View projects",
+      "nav": [
+        "Home",
+        "Projects",
+        "Services",
+        "About",
+        "Contact"
+      ],
+      "sectionTitle": "Selected projects",
+      "heroIcon": "building",
+      "items": [
+        {
+          "name": "Residential",
+          "price": "12 projects",
+          "icon": "house"
+        },
+        {
+          "name": "Commercial",
+          "price": "8 projects",
+          "icon": "building"
+        },
+        {
+          "name": "Interiors",
+          "price": "15 projects",
+          "icon": "frame"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Coaching / education",
+      "keywords": [
+        "coaching",
+        "tutor",
+        "tutoring",
+        "course",
+        "classes",
+        "academy",
+        "school",
+        "institute",
+        "college",
+        "education",
+        "student"
+      ],
+      "brand": "BrightPath Academy",
+      "headline": "Learn. Grow. Succeed.",
+      "tagline": "Expert faculty and small batches for every learner.",
+      "cta": "Enrol now",
+      "nav": [
+        "Home",
+        "Courses",
+        "Faculty",
+        "Fees",
+        "Contact"
+      ],
+      "sectionTitle": "Popular courses",
+      "heroIcon": "book",
+      "items": [
+        {
+          "name": "Foundation Course",
+          "price": "₹4,999",
+          "icon": "book"
+        },
+        {
+          "name": "Crash Course",
+          "price": "₹2,499",
+          "icon": "star"
+        },
+        {
+          "name": "Online Batch",
+          "price": "₹3,499",
+          "icon": "laptop"
+        }
+      ]
+    },
+    {
+      "id": "fashion",
+      "label": "Jewellery / fashion boutique",
+      "keywords": [
+        "jewellery",
+        "jewelry",
+        "boutique",
+        "fashion",
+        "clothing",
+        "saree",
+        "apparel",
+        "garment",
+        "ethnic wear"
+      ],
+      "brand": "Aura Boutique",
+      "headline": "Crafted to be treasured.",
+      "tagline": "Handpicked pieces for every occasion.",
+      "cta": "Shop now",
+      "nav": [
+        "Home",
+        "Collections",
+        "New In",
+        "About",
+        "Contact"
+      ],
+      "sectionTitle": "New collection",
+      "heroIcon": "gem",
+      "items": [
+        {
+          "name": "Gold Necklace",
+          "price": "₹12,999",
+          "icon": "gem"
+        },
+        {
+          "name": "Silk Saree",
+          "price": "₹4,999",
+          "icon": "bag"
+        },
+        {
+          "name": "Handbag",
+          "price": "₹2,499",
+          "icon": "bag"
+        }
+      ]
+    },
+    {
+      "id": "beauty",
+      "label": "Salon / spa / beauty",
+      "keywords": [
+        "salon",
+        "spa",
+        "skincare",
+        "makeup",
+        "beauty",
+        "parlour",
+        "parlor",
+        "cosmetic",
+        "grooming"
+      ],
+      "brand": "Glow Studio",
+      "headline": "Glow from within.",
+      "tagline": "Treatments that leave you feeling renewed.",
+      "cta": "Book a session",
+      "nav": [
+        "Home",
+        "Services",
+        "Pricing",
+        "Gallery",
+        "Contact"
+      ],
+      "sectionTitle": "Signature treatments",
+      "heroIcon": "leaf",
+      "items": [
+        {
+          "name": "Facial",
+          "price": "₹999",
+          "icon": "leaf"
+        },
+        {
+          "name": "Hair Styling",
+          "price": "₹799",
+          "icon": "star"
+        },
+        {
+          "name": "Spa Package",
+          "price": "₹2,499",
+          "icon": "leaf"
+        }
+      ]
+    },
+    {
+      "id": "realestate",
+      "label": "Real estate",
+      "keywords": [
+        "real estate",
+        "property",
+        "properties",
+        "apartment",
+        "builder",
+        "flats",
+        "rental",
+        "realty"
+      ],
+      "brand": "HomeNest Realty",
+      "headline": "Find a place to call home.",
+      "tagline": "Verified listings, honest advice.",
+      "cta": "Browse listings",
+      "nav": [
+        "Home",
+        "Buy",
+        "Rent",
+        "Agents",
+        "Contact"
+      ],
+      "sectionTitle": "Featured listings",
+      "heroIcon": "house",
+      "items": [
+        {
+          "name": "2 BHK Apartment",
+          "price": "₹65 L",
+          "icon": "house"
+        },
+        {
+          "name": "Villa",
+          "price": "₹1.2 Cr",
+          "icon": "house"
+        },
+        {
+          "name": "Plot",
+          "price": "₹30 L",
+          "icon": "building"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "Online shop",
+      "keywords": [
+        "online store",
+        "ecommerce",
+        "e-commerce",
+        "shop",
+        "store",
+        "products",
+        "shopify",
+        "merchandise",
+        "d2c"
+      ],
+      "brand": "ShopEasy",
+      "headline": "Everything you love, delivered.",
+      "tagline": "Free shipping on your first order.",
+      "cta": "Shop now",
+      "nav": [
+        "Home",
+        "Shop",
+        "Offers",
+        "Cart",
+        "Contact"
+      ],
+      "sectionTitle": "Best sellers",
+      "heroIcon": "bag",
+      "items": [
+        {
+          "name": "Best Seller",
+          "price": "₹799",
+          "icon": "bag"
+        },
+        {
+          "name": "New Arrival",
+          "price": "₹1,299",
+          "icon": "star"
+        },
+        {
+          "name": "Gift Box",
+          "price": "₹999",
+          "icon": "gem"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Events / weddings",
+      "keywords": [
+        "wedding",
+        "event",
+        "events",
+        "planner",
+        "invitation",
+        "decor"
+      ],
+      "brand": "Everafter Events",
+      "headline": "Celebrate every moment.",
+      "tagline": "Planning and decor for weddings and parties.",
+      "cta": "Plan your event",
+      "nav": [
+        "Home",
+        "Services",
+        "Gallery",
+        "Packages",
+        "Contact"
+      ],
+      "sectionTitle": "What we plan",
+      "heroIcon": "gem",
+      "items": [
+        {
+          "name": "Weddings",
+          "price": "Packages",
+          "icon": "gem"
+        },
+        {
+          "name": "Birthdays",
+          "price": "Packages",
+          "icon": "cake"
+        },
+        {
+          "name": "Corporate",
+          "price": "Packages",
+          "icon": "laptop"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "Tech / agency / portfolio",
+      "keywords": [
+        "portfolio",
+        "developer",
+        "freelancer",
+        "saas",
+        "software",
+        "startup",
+        "tech",
+        "consulting",
+        "agency",
+        "website development"
+      ],
+      "brand": "Northwind",
+      "headline": "Ideas, built properly.",
+      "tagline": "Design and engineering for growing teams.",
+      "cta": "See our work",
+      "nav": [
+        "Home",
+        "Work",
+        "Services",
+        "About",
+        "Contact"
+      ],
+      "sectionTitle": "What we do",
+      "heroIcon": "laptop",
+      "items": [
+        {
+          "name": "Web Design",
+          "price": "Projects",
+          "icon": "laptop"
+        },
+        {
+          "name": "Branding",
+          "price": "Projects",
+          "icon": "star"
+        },
+        {
+          "name": "Strategy",
+          "price": "Projects",
+          "icon": "book"
+        }
+      ]
+    }
+  ]
+}
