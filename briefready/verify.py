@@ -1,6 +1,8 @@
 import re
 import unicodedata
 
+from . import rules
+
 LABELS = ("Confirmed", "Unclear")
 CATEGORIES = ("deliverable", "feature", "constraint", "date", "responsibility")
 
@@ -99,6 +101,92 @@ def _flag_backend_conflict(text, point, valid_decision_ids):
             break
 
 
+# ---------------------------------------------------------------------------
+# Code checks on "Confirmed" points. The AI sometimes marks a point Confirmed
+# when it is not firm enough. These checks never trust the AI's label alone.
+# ---------------------------------------------------------------------------
+_MONTHS = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|"
+    r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+)
+_HI_MONTHS = "जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर"
+_EXACT_DATE = re.compile(
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTHS}\b"
+    rf"|\b{_MONTHS}\s+\d{{1,2}}\b"
+    rf"|\b\d{{1,2}}[/.-]\d{{1,2}}[/.-]\d{{2,4}}\b"
+    rf"|\b\d{{4}}-\d{{2}}-\d{{2}}\b"
+    rf"|\d{{1,2}}\s*(?:{_HI_MONTHS})",
+    re.IGNORECASE,
+)
+_WEEKDAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+_RELATIVE_DATE = re.compile(
+    r"\b(?:tomorrow|tonight|today|asap|soon|eventually|sometime)\b"
+    rf"|\b(?:next|this|coming|last|following)\s+(?:week|month|year|weekend|quarter|{_WEEKDAYS})\b"
+    rf"|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b"
+    r"|\b(?:in|within)\s+(?:a|an|one|two|three|four|five|six|seven|ten|few|\d+)\s+(?:days?|weeks?|months?)\b"
+    r"|\b(?:end|start|middle|beginning)\s+of\s+(?:the\s+|this\s+|next\s+)?(?:week|month|year)\b"
+    r"|कल|परसों|अगले\s+(?:हफ़्ते|हफ्ते|महीने|सप्ताह)|इस\s+(?:हफ़्ते|हफ्ते|महीने)",
+    re.IGNORECASE,
+)
+_NUMBER = re.compile(
+    r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"single|couple|dozen)\b|[०-९]",
+    re.IGNORECASE,
+)
+_MONEY = re.compile(
+    r"\d|[₹$€£]|\b(?:rs|inr|usd|eur|rupees?|dollars?|lakhs?|lacs?|crores?|"
+    r"thousand|hundred|million)\b|रुपय|लाख|हज़ार|हजार",
+    re.IGNORECASE,
+)
+_ASSET_WORDS = re.compile(
+    r"\b(?:logos?|photos?|photographs?|images?|files?|assets?|guidelines?|fonts?|"
+    r"brand\s*book|brand\s*kit|letterhead|templates?)\b|लोगो|फोटो|फ़ाइल",
+    re.IGNORECASE,
+)
+
+
+def _downgrade(point, reason, decision_id=None):
+    point["label"] = "Unclear"
+    point["reason"] = reason
+    if decision_id:
+        point["decisionId"] = decision_id
+
+
+def _check_confirmed(point, valid_decision_ids):
+    """Downgrade or un-link a Confirmed point that is not firm enough."""
+    if point["label"] != "Confirmed":
+        return
+    quote = point["quote"]
+    decision_id = point.get("decisionId")
+
+    # 1. A deadline or date must be an exact date, not "next week".
+    is_date = point.get("category") == "date" or decision_id == "deadline"
+    if is_date and _RELATIVE_DATE.search(quote) and not _EXACT_DATE.search(quote):
+        linked = decision_id or ("deadline" if "deadline" in valid_decision_ids else None)
+        _downgrade(point, "Relative date, not an exact date", linked)
+        return
+
+    # 2. Vague wording inside a Confirmed quote means it is not settled.
+    if not _NUMBER.search(quote):
+        vague = rules.scan(quote)
+        if vague:
+            term = vague[0]
+            _downgrade(
+                point,
+                f'Contains vague wording ("{term.get("quote") or quote}")',
+                term.get("decisionId") if term.get("decisionId") in valid_decision_ids else decision_id,
+            )
+            return
+
+    # 3. The quote must really answer the decision it is linked to.
+    if decision_id == "budget" and not _MONEY.search(quote):
+        point["decisionId"] = None
+    elif decision_id == "deadline" and not _EXACT_DATE.search(quote):
+        point["decisionId"] = None
+    elif decision_id == "brand_assets" and not _ASSET_WORDS.search(quote):
+        point["decisionId"] = None
+
+
 def verify_points(text, data, valid_decision_ids):
     """Check the AI output. Returns (good_points, error_messages)."""
     good, errors = [], []
@@ -141,4 +229,5 @@ def verify_points(text, data, valid_decision_ids):
         })
     for point in good:
         _flag_backend_conflict(text, point, valid_decision_ids)
+        _check_confirmed(point, valid_decision_ids)
     return good, errors
