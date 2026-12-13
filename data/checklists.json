@@ -68,7 +68,7 @@
       {
         "id": "definition_of_done",
         "name": "What counts as finished",
-        "question": "What must be ready for you to call the site finished?",
+        "question": "What do you need to see to be happy that the website is done?",
         "priority": 3,
         "weight": 1
       }
@@ -333,7 +333,7 @@
       {
         "id": "definition_of_done",
         "name": "What counts as finished",
-        "question": "What must be ready for you to call the project finished?",
+        "question": "What do you need to see to be happy that the project is done?",
         "priority": 3,
         "weight": 1
       }

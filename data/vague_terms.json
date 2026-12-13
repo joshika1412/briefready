@@ -805,5 +805,131 @@
     "reason": "Minor is subjective and no limit was given",
     "question": "How many rounds of changes are included?",
     "priority": 3
+  },
+  {
+    "term": "जल्द से जल्द",
+    "reason": "Urgency stated with no calendar date",
+    "question": "Exact kis date tak delivery chahiye?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "जल्दी",
+    "reason": "Urgency stated with no calendar date",
+    "question": "Exact kis date tak delivery chahiye?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "तुरंत",
+    "reason": "Urgency stated without an exact delivery date",
+    "question": "Exact kis date tak delivery chahiye?",
+    "priority": 1,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "बाद में",
+    "reason": "Deferred item with no handover date",
+    "question": "Yeh details ya files kis date tak mil jayengi?",
+    "priority": 2,
+    "decisionId": "deadline"
+  },
+  {
+    "term": "कम बजट",
+    "reason": "No concrete budget range given",
+    "question": "Aapka budget range (INR mein) kya hai?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "बजट कम",
+    "reason": "No concrete budget range given",
+    "question": "Aapka budget range (INR mein) kya hai?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "सस्ता",
+    "reason": "No concrete budget figure given",
+    "question": "Aapka target budget range (INR mein) kya hai?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "किफायती",
+    "reason": "Affordable is subjective with no budget range",
+    "question": "Aapka comfortable budget range (INR mein) kya hai?",
+    "priority": 1,
+    "decisionId": "budget"
+  },
+  {
+    "term": "ठीक-ठाक",
+    "reason": "Subjective quality or price expectation with no concrete standard",
+    "question": "Iske liye aapka exact budget ya quality expectation kya hai?",
+    "priority": 2,
+    "decisionId": "budget"
+  },
+  {
+    "term": "आधुनिक",
+    "reason": "Style word with no visual references",
+    "question": "Kya aap 2–3 reference websites ya designs share kar sakte hain jo aapko pasand hain?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "आकर्षक",
+    "reason": "Subjective visual term with no examples",
+    "question": "Aapko kis tarah ka look pasand hai? Kya 2–3 reference examples hain?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "अच्छा",
+    "reason": "Subjective quality word with no concrete criteria",
+    "question": "Aapke hisaab se achha look ya output kaisa hona chahiye? Koi reference examples?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "अच्छी",
+    "reason": "Subjective quality word with no concrete criteria",
+    "question": "Aapke hisaab se achha look ya output kaisa hona chahiye? Koi reference examples?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "बढ़िया",
+    "reason": "Subjective quality term with no concrete criteria",
+    "question": "Kya aap 2–3 reference examples share kar sakte hain jo aapko pasand aaye hon?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "साधारण",
+    "reason": "Simple means different scopes to different clients",
+    "question": "Exactly kaun-kaun se pages ya features chahiye?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "सिंपल",
+    "reason": "Simple means different scopes to different clients",
+    "question": "Exactly kaun-kaun se pages ya features chahiye?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "प्रीमियम",
+    "reason": "Subjective visual style with no reference examples",
+    "question": "Premium look ke liye koi 2–3 reference websites ya brands share kar sakte hain?",
+    "priority": 2,
+    "decisionId": "style_refs"
+  },
+  {
+    "term": "थोड़ा",
+    "reason": "Vague qualifier without a concrete number or scope",
+    "question": "Isko thoda specific bata sakte hain — exact quantity ya scope kya rahega?",
+    "priority": 3,
+    "decisionId": null
   }
 ]
