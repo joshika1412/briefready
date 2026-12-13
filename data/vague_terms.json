@@ -931,5 +931,12 @@
     "question": "Isko thoda specific bata sakte hain — exact quantity ya scope kya rahega?",
     "priority": 3,
     "decisionId": null
+  },
+  {
+    "term": "unlimited",
+    "reason": "No clear cap or scope limit given",
+    "question": "What exact limit or cap applies (budget, revisions, or scope)?",
+    "priority": 1,
+    "decisionId": "budget"
   }
 ]
