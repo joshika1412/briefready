@@ -78,9 +78,9 @@ def highlight(text, items, selected_id):
     # Wrap the chosen quote in <mark>, using its start and end positions.
     spans = []
     for it in items:
-    if it["id"] == selected_id and it.get("start") is not None and it.get("quote"):
-        if text[it["start"]:it["end"]].lower() == it["quote"].lower():
-            spans.append((it["start"], it["end"], it["label"]))
+        if it["id"] == selected_id and it.get("start") is not None and it.get("quote"):
+            if text[it["start"]:it["end"]].lower() == it["quote"].lower():
+                spans.append((it["start"], it["end"], it["label"]))
 
     spans.sort()
     out, pos = "", 0
@@ -180,7 +180,7 @@ def edit_controls(it):
     if label == USER:
         st.caption("Written by you. This is not a quote from the client.")
     if label in ("Confirmed", USER):
-        with st.expander("Edit or delete this point", expanded=True):
+        with st.expander("Edit or delete this point", expanded=False):
             key = f"ep_{it['id']}_{version}"
             st.text_input("Point", value=it.get("point", ""), key=key, max_chars=300)
             st.caption(
@@ -299,7 +299,7 @@ if result:
             "decisions are still checked, but fewer points are Confirmed."
         )
         if result.get("aiError"):
-            st.caption(result["The AI step didn't respond, so only the rule-based checks ran. You can try again."])
+            st.caption("The AI step didn't respond, so only the rule-based checks ran. You can try again.")
     if result.get("truncated"):
         st.info(f"Only the first {MAX_CHARS} characters of the request were used.")
 
@@ -331,6 +331,7 @@ if result:
                 if it.get("quote") and st.button("Show in text", key=f"show_{it['id']}"):
                     st.session_state["selected"] = it["id"]
                     st.rerun()
+                edit_controls(it)
 
     # ---- style picker (improvement 1) ----
     all_styles = style_picker.load_styles()
