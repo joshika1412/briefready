@@ -26,6 +26,13 @@ KEYWORDS = {
         r"\bblog", r"article", r"copywriting", r"\bcontent\b", r"caption",
         r"newsletter", r"script", r"\bposts?\b", r"video",
         r"ब्लॉग",
+        r"\b(?:landing page|website|web|product|ad|sales)\s+copy\b",
+        r"\bproduct descriptions?\b", r"\b\d+[-\s]?words?\b",
+    ],
+    "other": [
+        r"\bpython\b", r"\bexcel\b", r"\bcsv\b", r"spreadsheet", r"airtable",
+        r"\bnotion\b", r"\bmigrat(?:e|ing|ion)\b", r"\bautomat(?:e|ion|ing)\b",
+        r"\bworkflow\b", r"\bdata\s+(?:cleaning|clean|entry|analysis)\b",
     ],
 }
 
@@ -95,6 +102,14 @@ def review(text, project_type=None, use_ai=True):
         if use_ai:
             ai_error = f"{type(error).__name__}: {str(error)[:150]}"
             print(f"[AI FALLBACK] {ai_error}")
+
+    # Drop anything the AI reported from inside instruction-override text.
+    ignored_spans = rules.injection_spans(text)
+    if ignored_spans:
+        ai_points = [
+            p for p in ai_points
+            if not any(p["start"] < e and p["end"] > s for s, e in ignored_spans)
+        ]
 
     confirmed = [p for p in ai_points if p["label"] == "Confirmed"]
     extra_unclear = [
