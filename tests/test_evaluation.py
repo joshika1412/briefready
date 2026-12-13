@@ -104,11 +104,12 @@ def test_use_ai_false_never_calls_the_ai(monkeypatch):
 def test_rules_only_run_on_the_real_test_set(monkeypatch):
     monkeypatch.setattr(extract, "extract_points",
                         lambda *a, **k: (_ for _ in ()).throw(AssertionError("no AI")))
+    expected = len(evaluation.load_testset())
     results = evaluation.run(use_ai=False)
-    assert results["meta"]["requests"] == 30
-    assert results["meta"]["modes"] == {"rules-only": 30}
+    assert results["meta"]["requests"] == expected
+    assert results["meta"]["modes"] == {"rules-only": expected}
     assert results["summary"]["quote_validity"]["pct"] == 100.0
-    assert len(results["cases"]) == 30
+    assert len(results["cases"]) == expected
     json.dumps(results)  # must be saveable
 
 
@@ -164,7 +165,7 @@ def test_live_rules_only_check_button_works_without_a_key(monkeypatch, tmp_path)
     app.button[0].click().run()
     assert not app.exception
     assert len(app.metric) == 6
-    assert app.session_state["live_results"]["meta"]["requests"] == 30
+    assert app.session_state["live_results"]["meta"]["requests"] == len(evaluation.load_testset())
 
 
 def test_page_with_a_damaged_results_file_does_not_crash(monkeypatch, tmp_path):
