@@ -15,13 +15,19 @@ MAX_CHARS = 5000
 CHOSEN = "chosen by the client"
 USER = "user-provided"
 CATEGORIES = ["deliverable", "feature", "constraint", "date", "responsibility", "style"]
+
 COLORS = {
     "Confirmed": "#bfe8c3",
     "Unclear": "#ffe9a8",
     "Missing": "#f4c2c2",
-    CHOSEN: "#cfe0ff",
-    USER: "#e6d9ff",
+    "user-provided": "#cfe0ff",
+    "chosen by the client": "#e3d1ff",
 }
+
+def safe(value):
+    # Streamlit treats $...$ as math, which garbles "$15 per script ... $800"
+    return str(value or "").replace("$", r"\$")
+
 SAMPLES_FILE = Path(__file__).resolve().parent / "data" / "sample_requests.json"
 
 CSS = """
@@ -72,17 +78,18 @@ def highlight(text, items, selected_id):
     # Wrap the chosen quote in <mark>, using its start and end positions.
     spans = []
     for it in items:
-        if it["id"] == selected_id and it.get("start") is not None and it.get("quote"):
-            if text[it["start"]:it["end"]].lower() == it["quote"].lower():
-                spans.append((it["start"], it["end"], it["label"]))
+    if it["id"] == selected_id and it.get("start") is not None and it.get("quote"):
+        if text[it["start"]:it["end"]].lower() == it["quote"].lower():
+            spans.append((it["start"], it["end"], it["label"]))
+
     spans.sort()
     out, pos = "", 0
     for start, end, label in spans:
         out += html.escape(text[pos:start])
-        out += f'<mark style="background:{COLORS.get(label, "#ddd")}">{html.escape(text[start:end])}</mark>'
+        out += f'<mark style="background:{COLORS.get(label, "#eee")}">{html.escape(text[start:end])}</mark>'
         pos = end
     out += html.escape(text[pos:])
-    return out.replace("\n", "<br>")
+    return out.replace("$", "&#36;").replace("\n", "<br>")
 
 
 def fill_boxes(result):
@@ -164,6 +171,7 @@ def undo_edits():
         st.session_state["edit_errors"] = []
         st.session_state["edit_version"] = st.session_state.get("edit_version", 0) + 1
         fill_boxes(original)
+
 
 
 def edit_controls(it):
@@ -257,9 +265,6 @@ if st.button("Review request", type="primary"):
         st.session_state["result"] = None
         st.warning("Please paste a client request first, or click an example above.")
     else:
-        if len(text) > MAX_CHARS:
-            text = text[:MAX_CHARS]
-            st.info(f"The request was too long, so only the first {MAX_CHARS} characters were used.")
         hint_text, hint = st.session_state.get("hint", (None, None))
         project_type = hint if hint_text == text else None
         try:
@@ -270,6 +275,8 @@ if st.button("Review request", type="primary"):
         except Exception:
             st.error("Something went wrong while reviewing. Please try again.")
         else:
+            if len(text) >= MAX_CHARS:
+                st.info(f"Limit reached: only the first {MAX_CHARS} characters are used.")
             st.session_state["text"] = text
             st.session_state["result"] = result
             st.session_state["selected"] = None
@@ -292,7 +299,7 @@ if result:
             "decisions are still checked, but fewer points are Confirmed."
         )
         if result.get("aiError"):
-            st.caption(result["aiError"])
+            st.caption(result["The AI step didn't respond, so only the rule-based checks ran. You can try again."])
     if result.get("truncated"):
         st.info(f"Only the first {MAX_CHARS} characters of the request were used.")
 
@@ -314,21 +321,16 @@ if result:
         )
         for it in items:
             with st.container(border=True):
-                names = {CHOSEN: "Chosen by the client", USER: "User-provided"}
-                label = names.get(it["label"], it["label"])
-                st.markdown(f"**{label}**: {it.get('point', '')}")
+                st.markdown(f"**{it['label']}**: {safe(it.get('point'))}")
                 if it.get("quote"):
-                    st.write(f"Quote: “{it['quote']}”")
+                    st.write(f"Quote: “{safe(it['quote'])}”")
                 if it.get("reason"):
-                    st.write(f"Why: {it['reason']}")
+                    st.write(f"Why: {safe(it['reason'])}")
                 if it.get("question"):
-                    st.write(f"Ask: {it['question']}")
-                if it.get("quote") and it.get("start") is not None:
-                    st.button(
-                        "Show in text", key=f"show_{it['id']}",
-                        on_click=show_in_text, args=(it["id"],),
-                    )
-                edit_controls(it)
+                    st.write(f"Ask: {safe(it['question'])}")
+                if it.get("quote") and st.button("Show in text", key=f"show_{it['id']}"):
+                    st.session_state["selected"] = it["id"]
+                    st.rerun()
 
     # ---- style picker (improvement 1) ----
     all_styles = style_picker.load_styles()
