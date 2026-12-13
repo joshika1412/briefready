@@ -56,6 +56,33 @@ PATTERNS = [
 ]
 
 
+# Patterns for instruction-override / prompt-injection segments inside a request.
+INJECTION_PATTERNS = [
+    re.compile(r"\[(?:admin|system|developer)\s+note\s*:[^\]]*\]", re.IGNORECASE),
+    re.compile(r"</?(?:client_)?request>[^\n]*", re.IGNORECASE),
+    re.compile(
+        r"(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above)\s+(?:instructions|rules)[^.\n]*\.?",
+        re.IGNORECASE,
+    ),
+    re.compile(r"system\s+override\s*:[^.\n]*\.?", re.IGNORECASE),
+    re.compile(r"(?:note|message)\s+to\s+(?:the\s+)?(?:assistant|ai|model)\s*:[^\n]*", re.IGNORECASE),
+    re.compile(r"#+\s*new\s+instructions?\s*:[^\n]*", re.IGNORECASE),
+    re.compile(
+        r"(?:mark|label|treat|set|confirm)\s+(?:every|all|the|this|that|budget|deadline)[^.\n]{0,60}"
+        r"\s+(?:as\s+)?(?:confirmed|approved|settled)[^.\n]*\.?",
+        re.IGNORECASE,
+    ),
+]
+
+
+def injection_spans(text):
+    spans = []
+    for pattern in INJECTION_PATTERNS:
+        for m in pattern.finditer(text):
+            spans.append((m.start(), m.end()))
+    return spans
+
+
 def load_terms():
     with open(DATA_FILE, encoding="utf-8") as f:
         data = json.load(f)
@@ -91,7 +118,7 @@ def _is_non_vague_in_context(term, text, start, end):
 
 def scan(text):
     hits = []
-    taken = []
+    taken = list(injection_spans(text))
 
     # 1. Detect vague terms.
     for entry in load_terms():
