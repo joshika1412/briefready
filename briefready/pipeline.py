@@ -1,4 +1,5 @@
 import re
+import unicodedata
 
 from . import brief, extract, missing, rules
 
@@ -9,27 +10,35 @@ KEYWORDS = {
     "website": [
         r"website", r"web site", r"landing page", r"web ?page",
         r"online store", r"e-?commerce", r"\bsite\b", r"wordpress", r"shopify",
+        r"वेबसाइट",
     ],
     "app": [
         r"\bapps?\b", r"mobile application", r"android", r"\bios\b",
         r"application", r"software", r"dashboard",
+        r"ऐप", r"एप",
     ],
     "design": [
         r"\blogo\b", r"poster", r"banner", r"brand", r"flyer", r"brochure",
         r"\bui\b", r"\bux\b", r"wireframe", r"mockup", r"graphic", r"design",
+        r"पोस्टर", r"बैनर", r"लोगो", r"डिज़ाइन",
     ],
     "content": [
         r"\bblog", r"article", r"copywriting", r"\bcontent\b", r"caption",
         r"newsletter", r"script", r"\bposts?\b", r"video",
+        r"ब्लॉग",
     ],
 }
 
 
 def detect_project_type(text):
-    lower = text.lower()
+    # NFC so Hindi letters with a dot (nukta) match however they were typed.
+    lower = unicodedata.normalize("NFC", text).lower()
     best, best_score = "other", 0
     for project_type, patterns in KEYWORDS.items():
-        score = sum(1 for p in patterns if re.search(p, lower))
+        score = sum(
+            1 for p in patterns
+            if re.search(unicodedata.normalize("NFC", p), lower)
+        )
         if score > best_score:
             best, best_score = project_type, score
     return best
