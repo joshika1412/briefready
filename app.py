@@ -1,3 +1,4 @@
+import copy
 import html
 import json
 import time
@@ -5,16 +6,21 @@ from pathlib import Path
 
 import streamlit as st
 
+from briefready import missing
 from briefready import styles as style_picker
+from briefready.edits import apply_edits
 from briefready.pipeline import review
 
 MAX_CHARS = 5000
 CHOSEN = "chosen by the client"
+USER = "user-provided"
+CATEGORIES = ["deliverable", "feature", "constraint", "date", "responsibility", "style"]
 COLORS = {
     "Confirmed": "#bfe8c3",
     "Unclear": "#ffe9a8",
     "Missing": "#f4c2c2",
     CHOSEN: "#cfe0ff",
+    USER: "#e6d9ff",
 }
 SAMPLES_FILE = Path(__file__).resolve().parent / "data" / "sample_requests.json"
 
@@ -113,6 +119,106 @@ def show_in_text(item_id):
     st.session_state["selected"] = item_id
 
 
+# ---- editing (improvement 3): no AI call, the brief is rebuilt by code ----
+
+def run_edits(edits):
+    new = apply_edits(st.session_state["result"], edits, st.session_state["text"])
+    st.session_state["result"] = new
+    st.session_state["edit_errors"] = new.get("editErrors", [])
+    st.session_state["edit_version"] = st.session_state.get("edit_version", 0) + 1
+    st.session_state["selected"] = None
+    fill_boxes(new)
+
+
+def save_point(item_id, key):
+    point = st.session_state.get(key, "")
+    run_edits([{"type": "edit", "targetId": item_id, "newPoint": point, "newQuote": point}])
+
+
+def delete_point(item_id):
+    run_edits([{"type": "delete", "targetId": item_id}])
+
+
+def confirm_point(item_id, key_point, key_cat, decision_id):
+    run_edits([{
+        "type": "promote_unclear", "targetId": item_id,
+        "newPoint": st.session_state.get(key_point, ""),
+        "category": st.session_state.get(key_cat),
+        "decisionId": decision_id,
+    }])
+
+
+def add_point(key_point, key_cat, key_dec, decisions):
+    point = st.session_state.get(key_point, "")
+    run_edits([{
+        "type": "add", "point": point, "quote": point,
+        "category": st.session_state.get(key_cat),
+        "decisionId": decisions.get(st.session_state.get(key_dec)),
+    }])
+
+
+def undo_edits():
+    original = st.session_state.get("original_result")
+    if original:
+        st.session_state["result"] = copy.deepcopy(original)
+        st.session_state["edit_errors"] = []
+        st.session_state["edit_version"] = st.session_state.get("edit_version", 0) + 1
+        fill_boxes(original)
+
+
+def edit_controls(it):
+    version = st.session_state.get("edit_version", 0)
+    label = it["label"]
+    if label == USER:
+        st.caption("Written by you. This is not a quote from the client.")
+    if label in ("Confirmed", USER):
+        with st.expander("Edit or delete this point"):
+            key = f"ep_{it['id']}_{version}"
+            st.text_input("Point", value=it.get("point", ""), key=key, max_chars=300)
+            st.caption(
+                "If your wording is not in the client's message, the point is "
+                "labelled user-provided."
+            )
+            left, right = st.columns(2)
+            left.button(
+                "Save change", key=f"save_{it['id']}_{version}",
+                on_click=save_point, args=(it["id"], key),
+            )
+            right.button(
+                "Delete point", key=f"del_{it['id']}_{version}",
+                on_click=delete_point, args=(it["id"],),
+            )
+    elif label == "Unclear":
+        with st.expander("Confirm this point yourself"):
+            key_point = f"cp_{it['id']}_{version}"
+            key_cat = f"cc_{it['id']}_{version}"
+            st.text_input("What was decided?", value=it.get("point", ""), key=key_point, max_chars=300)
+            st.selectbox("Type", CATEGORIES, index=CATEGORIES.index("constraint"), key=key_cat)
+            st.button(
+                "Confirm (user-provided)", key=f"conf_{it['id']}_{version}",
+                on_click=confirm_point,
+                args=(it["id"], key_point, key_cat, it.get("decisionId")),
+            )
+
+
+def add_controls(result):
+    version = st.session_state.get("edit_version", 0)
+    decisions = {d["name"]: d["id"] for d in missing.decisions_for(result["projectType"])}
+    with st.expander("Add a point the client agreed to"):
+        key_point = f"ap_{version}"
+        key_cat = f"ac_{version}"
+        key_dec = f"ad_{version}"
+        st.text_input("Point", key=key_point, max_chars=300)
+        st.selectbox("Type", CATEGORIES, index=CATEGORIES.index("constraint"), key=key_cat)
+        st.selectbox("Which open decision does it answer?", ["(none)"] + list(decisions), key=key_dec)
+        st.button(
+            "Add point", key=f"add_{version}",
+            on_click=add_point, args=(key_point, key_cat, key_dec, decisions),
+        )
+    if result.get("edited"):
+        st.button("Undo all my edits", key=f"undo_{version}", on_click=undo_edits)
+
+
 # ---- page ----
 
 st.set_page_config(page_title="BriefReady", layout="wide")
@@ -146,6 +252,7 @@ st.caption(f"{len(text)} / {MAX_CHARS} characters")
 
 if st.button("Review request", type="primary"):
     if not text.strip():
+        st.session_state["result"] = None
         st.warning("Please paste a client request first, or click an example above.")
     else:
         if len(text) > MAX_CHARS:
@@ -164,6 +271,9 @@ if st.button("Review request", type="primary"):
             st.session_state["text"] = text
             st.session_state["result"] = result
             st.session_state["selected"] = None
+            st.session_state["original_result"] = copy.deepcopy(result)
+            st.session_state["edit_errors"] = []
+            st.session_state["edit_version"] = 0
             fill_boxes(result)
 
 result = st.session_state.get("result")
@@ -171,6 +281,8 @@ if result:
     text = st.session_state["text"]
     items = result["items"]
     st.info(f"Detected project type: {result['projectType'].capitalize()}")
+    for error in st.session_state.get("edit_errors", []):
+        st.warning(error)
 
     if result["mode"] == "rules-only":
         st.warning(
@@ -195,7 +307,8 @@ if result:
         st.subheader("Review")
         for it in items:
             with st.container(border=True):
-                label = "Chosen by the client" if it["label"] == CHOSEN else it["label"]
+                names = {CHOSEN: "Chosen by the client", USER: "User-provided"}
+                label = names.get(it["label"], it["label"])
                 st.markdown(f"**{label}**: {it.get('point', '')}")
                 if it.get("quote"):
                     st.write(f"Quote: “{it['quote']}”")
@@ -208,6 +321,7 @@ if result:
                         "Show in text", key=f"show_{it['id']}",
                         on_click=show_in_text, args=(it["id"],),
                     )
+                edit_controls(it)
 
     # ---- style picker (improvement 1) ----
     all_styles = style_picker.load_styles()
@@ -274,6 +388,8 @@ if result:
             "Skip, decide later", key="skip_styles",
             on_click=skip_styles, args=([i["id"] for i in pending],),
         )
+
+    add_controls(result)
 
     st.divider()
 
