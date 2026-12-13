@@ -197,7 +197,7 @@ def edit_controls(it):
                 on_click=delete_point, args=(it["id"],),
             )
     elif label == "Unclear":
-        with st.expander("Confirm this point yourself", expanded=True):
+        with st.expander("Confirm this point yourself", expanded=False):
             key_point = f"cp_{it['id']}_{version}"
             key_cat = f"cc_{it['id']}_{version}"
             st.text_input("What was decided?", value=it.get("point", ""), key=key_point, max_chars=300)
@@ -252,7 +252,7 @@ if samples:
     for col, sample in zip(cols, samples):
         col.button(
             sample["label"], key=f"example_{sample['id']}",
-            on_click=use_example, args=(sample,), use_container_width=True,
+            on_click=use_example, args=(sample,), width="stretch",
         )
 
 text = st.text_area(
@@ -364,7 +364,7 @@ if result:
                     with col:
                         image = style_picker.preview_path(style, business)
                         if image:
-                            st.image(str(image), use_container_width=True)
+                            st.image(str(image), width="stretch")
                         else:
                             st.markdown(
                                 style_picker.mockup_html(style, business),
