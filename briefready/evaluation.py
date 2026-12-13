@@ -153,7 +153,8 @@ def meets_target(key, pct):
     return pct < target["value"]
 
 
-def run(testset=None, use_ai=True, pause=0.0, review_fn=None, progress=None):
+def run(testset=None, use_ai=True, pause=0.0, review_fn=None, progress=None,
+        retries=2, retry_wait=20.0):
     """Run every labelled request and return a JSON-friendly result.
 
     use_ai=False checks the rules-only fallback (no API key needed).
@@ -163,7 +164,15 @@ def run(testset=None, use_ai=True, pause=0.0, review_fn=None, progress=None):
     testset = testset if testset is not None else load_testset()
     if review_fn is None:
         def review_fn(text, project_type=None):
-            return pipeline.review(text, project_type=project_type, use_ai=use_ai)
+            # If the AI was busy and the review fell back to rules-only, wait
+            # and try again, so a rate limit does not lower the AI results.
+            result = pipeline.review(text, project_type=project_type, use_ai=use_ai)
+            for attempt in range(retries if use_ai else 0):
+                if result.get("mode") != "rules-only":
+                    break
+                time.sleep(retry_wait * (attempt + 1))
+                result = pipeline.review(text, project_type=project_type, use_ai=use_ai)
+            return result
 
     cases = []
     for index, tc in enumerate(testset):
