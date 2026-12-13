@@ -1,37 +1,71 @@
 TBC = "To be confirmed"
+USER = "user-provided"
+CHOSEN = "chosen by the client"
 
-
-def _confirmed(items, category):
-    return [
-        i["point"]
-        for i in items
-        if i["label"] == "Confirmed" and i["category"] == category
-    ]
+# Labels whose points may appear in the brief.
+BRIEF_LABELS = ("Confirmed", USER, CHOSEN)
 
 
 def _lower_first(text):
     return text[:1].lower() + text[1:]
 
 
-def _line(name, values):
-    values = [_lower_first(v) for v in values]
+def _display(item):
+    # Returns (text, keep_case). Client-quoted points are lower-cased at the
+    # start of a sentence; user-provided and chosen points keep their wording.
+    point = item["point"]
+    if item["label"] == USER:
+        return f"{point} ({USER})", True
+    if item["label"] == CHOSEN:
+        return f"{point} ({CHOSEN})", True
+    return point, False
+
+
+def _entries(items, test):
+    return [
+        _display(i)
+        for i in items
+        if i["label"] in BRIEF_LABELS and test(i)
+    ]
+
+
+def _is_style(item):
+    if item["category"] == "style":
+        return True
+    return item["category"] == "constraint" and "style" in item["point"].lower()
+
+
+def _is_budget(item):
+    if item.get("decisionId") == "budget":
+        return True
+    return item["category"] == "constraint" and "budget" in item["point"].lower()
+
+
+def _line(name, entries):
+    values = [text if keep else _lower_first(text) for text, keep in entries]
     if values:
         return f"{name}: {', '.join(values)}."
     return f"{name}: {TBC}."
 
 
 def build_brief_text(items):
-    constraints = _confirmed(items, "constraint")
-    style = [c for c in constraints if "style" in c.lower()]
-    budget = [c for c in constraints if "budget" in c.lower()]
-    other = [c for c in constraints if c not in style and c not in budget]
+    style = _entries(items, _is_style)
+    budget = _entries(
+        items, lambda i: not _is_style(i) and _is_budget(i) and i["category"] != "date"
+    )
+    other = _entries(
+        items,
+        lambda i: i["category"] == "constraint"
+        and not _is_style(i)
+        and not _is_budget(i),
+    )
 
     lines = [
-        _line("Project", _confirmed(items, "deliverable")),
-        _line("Deliverables", _confirmed(items, "feature")),
-        _line("Client provides", _confirmed(items, "responsibility")),
+        _line("Project", _entries(items, lambda i: i["category"] == "deliverable")),
+        _line("Deliverables", _entries(items, lambda i: i["category"] == "feature")),
+        _line("Client provides", _entries(items, lambda i: i["category"] == "responsibility")),
         _line("Style", style),
-        _line("Deadline", _confirmed(items, "date")),
+        _line("Deadline", _entries(items, lambda i: i["category"] == "date")),
         _line("Budget", budget),
     ]
     if other:
@@ -40,7 +74,9 @@ def build_brief_text(items):
 
 
 def build_checklist(items):
-    return _confirmed(items, "feature") + _confirmed(items, "responsibility")
+    features = _entries(items, lambda i: i["category"] == "feature")
+    duties = _entries(items, lambda i: i["category"] == "responsibility")
+    return [text for text, _ in features + duties]
 
 
 def build_questions(items):
