@@ -172,7 +172,7 @@ def edit_controls(it):
     if label == USER:
         st.caption("Written by you. This is not a quote from the client.")
     if label in ("Confirmed", USER):
-        with st.expander("Edit or delete this point"):
+        with st.expander("Edit or delete this point", expanded=True):
             key = f"ep_{it['id']}_{version}"
             st.text_input("Point", value=it.get("point", ""), key=key, max_chars=300)
             st.caption(
@@ -189,7 +189,7 @@ def edit_controls(it):
                 on_click=delete_point, args=(it["id"],),
             )
     elif label == "Unclear":
-        with st.expander("Confirm this point yourself"):
+        with st.expander("Confirm this point yourself", expanded=True):
             key_point = f"cp_{it['id']}_{version}"
             key_cat = f"cc_{it['id']}_{version}"
             st.text_input("What was decided?", value=it.get("point", ""), key=key_point, max_chars=300)
@@ -204,7 +204,7 @@ def edit_controls(it):
 def add_controls(result):
     version = st.session_state.get("edit_version", 0)
     decisions = {d["name"]: d["id"] for d in missing.decisions_for(result["projectType"])}
-    with st.expander("Add a point the client agreed to"):
+    with st.expander("Add a point the client agreed to", expanded=True):
         key_point = f"ap_{version}"
         key_cat = f"ac_{version}"
         key_dec = f"ad_{version}"
@@ -215,8 +215,10 @@ def add_controls(result):
             "Add point", key=f"add_{version}",
             on_click=add_point, args=(key_point, key_cat, key_dec, decisions),
         )
-    if result.get("edited"):
-        st.button("Undo all my edits", key=f"undo_{version}", on_click=undo_edits)
+    st.button(
+        "Undo all my edits", key=f"undo_{version}", on_click=undo_edits,
+        disabled=not result.get("edited"),
+    )
 
 
 # ---- page ----
@@ -305,6 +307,11 @@ if result:
 
     with right:
         st.subheader("Review")
+        st.info(
+            "You can change any point: use Edit or delete under a Confirmed card, "
+            "Confirm this point yourself under an Unclear card, or Add a point "
+            "below the cards. The brief updates instantly."
+        )
         for it in items:
             with st.container(border=True):
                 names = {CHOSEN: "Chosen by the client", USER: "User-provided"}
