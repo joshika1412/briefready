@@ -251,8 +251,7 @@ We delivered all **three** improvements committed at the end of Round 2, verifia
 | :--- | :--- | :--- |
 | **1. Exclude bare project descriptions & background data from `Confirmed`** | `verify.py` already catches relative dates, vague terms, and mismatched links (`0.9%` false-confirm on the latest run); filtering bare-description sentences will further cut run-to-run LLM variance | Small (~1 day) |
 | **2. Downloadable PDF / DOCX brief & direct shareable client link** | Round 3 user testing (`docs/user-test.md`): Sruti noted that after editing points, copy-paste feels manual and expected a PDF download or direct share link to send to clients | Medium (~2 days) |
-| **3. Clearer loading/progress cue during the 2–3s AI review call** | Round 3 user testing (`docs/user-test.md`): Rahul noted on mobile that the 2–3s wait after clicking **Review request** briefly felt like the app might hang | Small (~0.5 day) |
-| **4. Regional Indian languages (Tamil, Bengali, Marathi) & custom agency checklists** | Known limitation: current lexicon covers English, Hinglish, and Hindi (`134` terms), while Indian freelance inquiries also arrive in regional languages and niche workflows | Medium–Large (~1 week) |
+| **3. Regional Indian languages (Tamil, Bengali, Marathi) & custom agency checklists** | Known limitation: current lexicon covers English, Hinglish, and Hindi (`134` terms), while Indian freelance inquiries also arrive in regional languages and niche workflows | Medium–Large (~1 week) |
 
 ---
 
