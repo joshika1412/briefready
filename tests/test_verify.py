@@ -131,3 +131,23 @@ def test_invalid_decision_id_is_removed():
     assert len(good) == 1
     assert good[0]["decisionId"] is None
     assert errors == []
+
+def test_full_depth_that_conflicts_with_a_length_limit_is_not_confirmed():
+    text = ("Write a super short 200-word landing page that explains all 15 of "
+            "our enterprise features in full technical depth.")
+    quote = "15 of our enterprise features in full technical depth"
+    data = {"points": [{"label": "Confirmed", "category": "deliverable",
+                        "point": "15 features", "quote": quote}]}
+    good, errors = verify_points(text, data, {"length"})
+    assert not errors
+    assert good[0]["label"] == "Unclear"
+    assert "length limit" in good[0]["reason"]
+
+
+def test_full_depth_without_a_length_limit_stays_confirmed():
+    text = "Please document all 15 of our enterprise features in full technical depth."
+    quote = "15 of our enterprise features in full technical depth"
+    data = {"points": [{"label": "Confirmed", "category": "deliverable",
+                        "point": "15 features", "quote": quote}]}
+    good, _ = verify_points(text, data, {"length"})
+    assert good[0]["label"] == "Confirmed"
