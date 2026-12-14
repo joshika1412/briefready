@@ -8,7 +8,7 @@ VALID_TYPES = {"website", "app", "design", "content", "other"}
 
 KEYWORDS = {
     "website": [
-        r"website", r"web site", r"landing page", r"web ?page",
+        r"website", r"web site", r"landing page(?!\s+copy)", r"web ?page",
         r"online store", r"e-?commerce", r"\bsite\b", r"wordpress", r"shopify",
         r"वेबसाइट", r"वेब\s?साइट", r"साइट", r"ऑनलाइन\s?स्टोर", r"ई-?कॉमर्स",
     ],
@@ -18,12 +18,12 @@ KEYWORDS = {
         r"ऐप", r"एप",
     ],
     "design": [
-        r"\blogo\b", r"poster", r"banner", r"brand", r"flyer", r"brochure",
+        r"\blogo\b", r"\bbrand\s+identity\b", r"poster", r"banner", r"brand", r"flyer", r"brochure",
         r"\bui\b", r"\bux\b", r"wireframe", r"mockup", r"graphic", r"design",
         r"पोस्टर", r"बैनर", r"लोगो", r"डिज़ाइन",
     ],
     "content": [
-        r"\bblog", r"article", r"copywriting", r"\bcontent\b", r"caption",
+        r"\bblog", r"\bwrite\b", r"article", r"copywriting", r"\bcontent\b", r"caption",
         r"newsletter", r"script", r"\bposts?\b", r"video",
         r"ब्लॉग",
         r"\b(?:landing page|website|web|product|ad|sales)\s+copy\b",

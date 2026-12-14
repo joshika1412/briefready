@@ -21,6 +21,14 @@ NON_VAGUE_CONTEXT = {
 # (category, pattern, reason, question, priority, decisionId)
 PATTERNS = [
     (
+        "constraint",
+        r"\b(?:copy|clone|replicate)\s+(?:this|that|the|their|our)\s+[\w\s-]{0,40}?\bexactly\b",
+        "Copying something exactly may clash with wanting an original design, and may not be allowed",
+        "Which exact parts should match the reference, and do you have the right to copy them?",
+        2,
+        None,
+    ),
+    (
         "date",
         r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b",
         "A date written in numbers can be read as day/month or month/day",

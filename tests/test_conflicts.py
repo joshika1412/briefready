@@ -37,3 +37,16 @@ def test_no_login_stays_confirmed():
 def test_hinglish_bina_backend_with_chat_is_unclear():
     text = "bina backend ke app chahiye jisme chat aur payments ho"
     assert _run(text, "bina backend")["label"] == "Unclear"
+
+
+def test_copy_exactly_is_flagged_as_unclear():
+    from briefready import rules
+    text = "Need an original brand, just copy this competitor website layout and colors exactly."
+    quotes = [i["quote"] for i in rules.scan(text)]
+    assert "copy this competitor website layout and colors exactly" in quotes
+
+
+def test_plain_copy_word_is_not_flagged():
+    from briefready import rules
+    text = "Please write the copy for our homepage."
+    assert not any("copy" in i["quote"].lower() for i in rules.scan(text))
