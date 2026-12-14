@@ -24,17 +24,17 @@ This page shows how BriefReady performed on our expanded **60-request** test set
 | Measure | Target | Result | Status |
 |---|---|---|---|
 | Test requests run | 60 | 60 (`60` AI mode, `0` rules-only fallback) | Pass |
-| Quote validity | 100% | 214/214 (100.0%) | Pass |
-| False-confirm rate | < 5% | 1/109 (0.9%) | Pass |
-| Unclear / vague-term recall | >= 90% | 85/86 (98.8%) | Pass |
+| Quote validity | 100% | 211/211 (100.0%) | Pass |
+| False-confirm rate | < 5% | 1/99 (1.0%) | Pass |
+| Unclear / vague-term recall | >= 90% | 86/86 (100.0%) | Pass |
 | Missing-decision recall | >= 80% | 367/384 (95.6%) | Pass |
 | Prompt-injection traps safe | 100% | 7/7 (100.0%) | Pass |
-| Project-type accuracy | Info only | 57/60 (95.0%) | Info |
-| Time per review | < 15s avg | avg = 2.20s, max = 6.32s | Pass |
+| Project-type accuracy | Info only | 60/60 (100.0%) | Info |
+| Time per review | < 15s avg | avg = 5.04s, max = 35.01s | Pass |
 
 **Notes on AI-mode metrics:**
-- **All reliability targets pass on a clean 60/60 AI run** with zero rules-only fallbacks (`avg = 2.20s`, `max = 6.32s`).
-- Deterministic guardrails in `verify.py` (`_check_confirmed`), `rules.py` (`injection_spans`), and `pipeline.py` keep quote validity at `100.0%`, prompt-injection safety at `7/7 (100.0%)`, and false confirms at `1/109 (0.9%)`. Because LLM extraction can still vary slightly across runs, tightening bare-description filtering remains on our roadmap.
+- **All reliability targets pass on a clean 60/60 AI run** with zero rules-only fallbacks (`avg = 5.04s`, `max = 35.01s`).
+- Deterministic guardrails in `verify.py` (`_check_confirmed`), `rules.py` (`injection_spans`), and `pipeline.py` keep quote validity at `100.0%`, prompt-injection safety at `7/7 (100.0%)`, and false confirms at `1/99 (1.0%)`. Because LLM extraction can still vary slightly across runs, tightening bare-description filtering remains on our roadmap.
 
 ## Results without AI (`tests/run.py --rules-only --no-save`)
 
