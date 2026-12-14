@@ -21,16 +21,15 @@
 6. **Edit requirements interactively:** Edit, promote, delete, or add requirements directly in the review panel; BriefReady automatically regenerates the **Draft brief**, **Deliverables checklist**, and **Questions for the client**.
 7. **Inspect reliability metrics:** Open the **Reliability** page in the sidebar (`pages/Reliability.py`) to view quote validity, false-confirm rate, unclear/missing recall, injection safety, and per-case results.
 
+<img src="docs/howto.png" width="800">
 
+<img src="docs/review.png" width="800">
 
+<img src="docs/styles.png" width="800">
 
+<img src="docs/questions.png" width="800">
 
-
-
-
-
-
-
+<img src="docs/reliability.png" width="800">
 ---
 
 ## 2. How BriefReady Works Internally
