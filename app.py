@@ -244,6 +244,13 @@ st.caption(
     "processed. Do not paste personal or confidential data."
 )
 st.markdown(HOW_TO, unsafe_allow_html=True)
+try:
+    st.page_link(
+        "pages/Reliability.py",
+        label="How reliable is BriefReady? See the test results (Reliability page)",
+    )
+except Exception:
+    st.caption("How reliable is BriefReady? Open the Reliability page from the sidebar on the left.")
 
 samples = load_samples()
 if samples:
