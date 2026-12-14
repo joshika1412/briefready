@@ -87,6 +87,29 @@ _NEEDS_BACKEND = re.compile(
 )
 
 
+# A short length limit and a request for "full" depth cannot both be met.
+_SHORT_LIMIT = re.compile(
+    r"\b(?:super\s+)?short\b|\b\d+\s*-?\s*words?\b|\bone[- ]pager\b|\bbrief\b",
+    re.IGNORECASE,
+)
+_FULL_DEPTH = re.compile(
+    r"\b(?:full|complete|exhaustive|in[- ]depth)\b[\w\s-]{0,20}\b(?:depth|detail|details|coverage)\b",
+    re.IGNORECASE,
+)
+
+
+def _flag_length_conflict(text, point, valid_decision_ids):
+    if point["label"] != "Confirmed" or not _FULL_DEPTH.search(point["quote"]):
+        return
+    others = text[:point["start"]] + " " + text[point["end"]:]
+    if not _SHORT_LIMIT.search(others):
+        return
+    point["label"] = "Unclear"
+    point["reason"] = "Conflicts with the length limit in the same request"
+    if "length" in valid_decision_ids:
+        point["decisionId"] = "length"
+
+
 def _flag_backend_conflict(text, point, valid_decision_ids):
     if point["label"] != "Confirmed" or not _NO_BACKEND.search(point["quote"]):
         return
@@ -229,5 +252,6 @@ def verify_points(text, data, valid_decision_ids):
         })
     for point in good:
         _flag_backend_conflict(text, point, valid_decision_ids)
+        _flag_length_conflict(text, point, valid_decision_ids)
         _check_confirmed(point, valid_decision_ids)
     return good, errors
