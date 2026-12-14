@@ -10,7 +10,7 @@ KEYWORDS = {
     "website": [
         r"website", r"web site", r"landing page", r"web ?page",
         r"online store", r"e-?commerce", r"\bsite\b", r"wordpress", r"shopify",
-        r"वेबसाइट",
+        r"वेबसाइट", r"वेब\s?साइट", r"साइट", r"ऑनलाइन\s?स्टोर", r"ई-?कॉमर्स",
     ],
     "app": [
         r"\bapps?\b", r"mobile application", r"android", r"\bios\b",
