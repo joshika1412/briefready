@@ -240,8 +240,7 @@ We delivered all **three** improvements committed at the end of Round 2, verifia
 * **LLM run-to-run variance on `Confirmed` points:** Deterministic checks in `briefready/verify.py` (`_check_confirmed`) already downgrade relative dates, vague words, and mismatched decision links, while `rules.injection_spans` and `pipeline.py` filter prompt injections (`7/7` safe). On the final `60/60` AI run, false confirms dropped to `1/109 (0.9%)`, though LLM extraction can still vary slightly across runs on bare project descriptions or background sentences.
 * **Project-type edge cases (`57/60`):** Short prompts that mix signals across categories (e.g., *"landing page copy"* vs. *"website"*) can still occasionally misclassify (`3/60` misses).
 * **Free-tier Gemini rate limits during batch runs:** Single-request interactive use averages `2.20s` (with a `12s` hard timeout and automatic `rules-only` fallback), while running all 60 evaluation requests back-to-back requires `--pause 4` and `evaluation.py`'s retry backoff to avoid free-tier `429` limits.
-* **Indian language coverage beyond Hindi/Hinglish:** Devanagari Hindi and Hinglish are supported (`134` terms + whole-word Devanagari quote verification + Hindi website keywords), while regional scripts such as Tamil, Bengali, and Marathi are not yet in the lexicon.
-* **Export format:** Briefs, checklists, and questions are currently copy-pasteable plain text/Markdown rather than downloadable PDF/DOCX files.
+
 
 ---
 
