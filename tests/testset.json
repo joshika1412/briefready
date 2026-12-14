@@ -259,6 +259,11 @@
           "point": "Local storage only",
           "quote": "just local storage",
           "decisionId": "auth_backend"
+        },
+        {
+          "point": "Habit tracker mobile app",
+          "quote": "habit tracker mobile app",
+          "decisionId": null
         }
       ],
       "unclear": [
