@@ -569,6 +569,11 @@
           "point": "Budget Rs 5,000",
           "quote": "Rs 5,000",
           "decisionId": "budget"
+        },
+        {
+          "point": "12,000 rows of sales data in Excel",
+          "quote": "12,000 rows of sales data in Excel",
+          "decisionId": null
         }
       ],
       "unclear": [],
@@ -1139,6 +1144,11 @@
           "point": "QR ticket scan",
           "quote": "QR ticket scan",
           "decisionId": "core_flows"
+        },
+        {
+          "point": "App wanted",
+          "quote": "app banana hai",
+          "decisionId": null
         }
       ],
       "unclear": [
@@ -1403,6 +1413,11 @@
           "point": "Launch by 15 Feb 2027",
           "quote": "15 Feb 2027",
           "decisionId": "deadline"
+        },
+        {
+          "point": "Students mark daily attendance",
+          "quote": "students mark daily attendance",
+          "decisionId": null
         }
       ],
       "unclear": [],
@@ -1430,6 +1445,11 @@
         {
           "point": "Fitness tracker syncing with Google Fit",
           "quote": "syncs with Google Fit",
+          "decisionId": null
+        },
+        {
+          "point": "Fitness tracker app",
+          "quote": "fitness tracker app",
           "decisionId": null
         }
       ],
@@ -1856,6 +1876,11 @@
           "point": "10 Instagram reel scripts on fitness",
           "quote": "10 short scripts chahiye fitness niche mein",
           "decisionId": null
+        },
+        {
+          "point": "10 Instagram reel scripts",
+          "quote": "Instagram reels ke liye 10 short scripts",
+          "decisionId": null
         }
       ],
       "unclear": [
@@ -1976,6 +2001,11 @@
           "point": "Budget ₹25,000",
           "quote": "₹25,000",
           "decisionId": "budget"
+        },
+        {
+          "point": "Online order feature",
+          "quote": "ऑनलाइन ऑर्डर",
+          "decisionId": null
         }
       ],
       "unclear": [],
