@@ -256,10 +256,18 @@ We delivered all **three** improvements committed at the end of Round 2, verifia
 
 ---
 
-## 12. Team Contributions
+## 12. Team Contributions 
 
 | Member | Role | Key Contributions |
 | :--- | :--- | :--- |
 | **Joshika Sai**<br>(Team Lead) | Frontend, deployment, verifier and dashboard | • Streamlit UI (`app.py`): side-by-side review, highlighting, how-to card, one-click examples, folded confirm controls<br>• Visual style picker (`styles.py`), Reliability dashboard (`pages/Reliability.py`, `evaluation.py`), and quote verifier (`verify.py`)<br>• Streamlit Cloud deployment, pinned `requirements.txt`, unit tests, and 60-case evaluation runs |
 | **Kinjal Parmar** | Rules, missing decisions, brief builder and editing | • Core pipeline (`rules.py`, `missing.py`, `brief.py`, `pipeline.py`)<br>• Zero-AI interactive editing (`edits.py`, `test_edits.py`) and inline edit UI controls in `app.py`<br>• Devanagari quote verification, contradiction downgrading, Hindi website detection, and PR reviews |
 | **Prajna Priyadarshini** | Data, style library, evaluation and documentation | • 134-term lexicon, checklists, 8-style library, 13 business profiles, and 52 style preview images (`assets/previews/`)<br>• 60-request test set (`testset.json`), 12 edit scenarios, `tests/run.py`, and Round 2 & 3 user testing<br>• Prompt tuning (`extract.py`), injection filtering (`rules.py`, `pipeline.py`), `Confirmed` guardrails (`verify.py`), eval retries, and all docs (`README.md`, `docs/*`) |
+
+### Team Contributions (Certificate Summary)
+
+| Team Member | Role | Key Contributions |
+|---|---|---|
+| **Joshika Sai (Team Lead)** | Team Lead and Full-Stack Developer | Built and deployed BriefReady, including Gemini-based extraction with exact-quote verification, review interface, visual style picker, Reliability dashboard, evaluation pipeline, and accuracy improvements. |
+| **Kinjal Parmar** | Backend Developer | Developed the requirement-editing engine and review-screen editing controls, conflict detection, Hindi quote verification, rule scanner, missing-decision checker, and brief builder. |
+| **Prajna Priyadarshini** | Data, Testing and Documentation Lead | Developed the vague-word lexicon, project checklists, style library and preview images, 60-request labelled test set, editing scenarios, prompt-injection safeguards, confirmation checks, and project documentation. |
